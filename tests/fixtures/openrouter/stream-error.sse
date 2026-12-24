@@ -1,0 +1,3 @@
+data: {"id":"gen-4","model":"deepseek/deepseek-v4","choices":[{"delta":{},"finish_reason":null}]}
+
+data: {"error":{"code":502,"message":"Upstream provider failed"},"choices":[{"delta":{},"finish_reason":"error"}]}

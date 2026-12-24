@@ -1,0 +1,22 @@
+{
+  "name": "stop-16",
+  "note": "PM, 2026-12-17: the compact Stop square (owner picked A in docs/prototypes/readout/stage56-composer-fit.html). A = currentColor via overrides, like throw-16.",
+  "grid": [
+    "................",
+    "................",
+    "................",
+    "................",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "....AAAAAAAA....",
+    "................",
+    "................",
+    "................",
+    "................"
+  ]
+}

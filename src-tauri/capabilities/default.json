@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main web view",
+  "windows": [],
+  "webviews": ["main"],
+  "permissions": ["core:default", "core:window:allow-start-dragging"]
+}

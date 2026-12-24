@@ -1,0 +1,1 @@
+{"model":"llama3.3:70b","messages":[{"role":"user","content":"[Attached file: unit-3-notes.pdf, 2 pages]\n--- page 1 of 2 ---\nUnit 3: Trigonometric and polar functions.\n--- page 2 of 2 ---\nPolar coordinates and vectors.\n\n\nMake me a one-page summary of unit 3 from my notes."}],"stream":true,"options":{"num_predict":16384}}

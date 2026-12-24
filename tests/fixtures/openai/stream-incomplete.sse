@@ -1,0 +1,5 @@
+data: {"type":"response.created","response":{"id":"resp_inc","model":"gpt-6.2-sol"}}
+
+data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":"Cut off"}
+
+data: {"type":"response.incomplete","response":{"id":"resp_inc","model":"gpt-6.2-sol","status":"incomplete","incomplete_details":{"reason":"max_output_tokens"},"usage":{"input_tokens":100,"output_tokens":50}}}

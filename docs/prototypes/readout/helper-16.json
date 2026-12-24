@@ -1,0 +1,22 @@
+{
+  "name": "helper-16",
+  "note": "PM, 2026-12-17: the helper (subagent) icon, owner picked B (little robot) from docs/prototypes/readout/stage55-helper-icon.html. Channels as ICON_CHANNEL_FILL.",
+  "grid": [
+    "................",
+    ".......22.......",
+    ".......22.......",
+    "...KKKKKKKKKK...",
+    "..KPPPPPPPPPPK..",
+    "..KPPPPPPPPPPK..",
+    "..KPP22PP22PPK..",
+    "..KPP22PP22PPK..",
+    "..KPPPPPPPPPPK..",
+    "..KPPP2222PPPK..",
+    "..KPPPPPPPPPPK..",
+    "...KKKKKKKKKK...",
+    "....K......K....",
+    "...KK......KK...",
+    "................",
+    "................"
+  ]
+}

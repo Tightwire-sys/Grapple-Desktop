@@ -1,0 +1,169 @@
+{
+  "grapple": 2,
+  "id": "8c3f2a10-5b6d-4e7f-9a8b-1c2d3e4f5a6b",
+  "title": "Friday launch plan",
+  "createdAt": "2026-12-01T21:52:38.281Z",
+  "updatedAt": "2026-12-01T21:55:40.500Z",
+  "threads": [
+    {
+      "id": "main",
+      "name": "main",
+      "head": "m4",
+      "forkedFrom": null,
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-haiku-5-5"
+      },
+      "createdAt": "2026-12-01T21:52:38.281Z",
+      "updatedAt": "2026-12-01T21:53:39.500Z"
+    },
+    {
+      "id": "thread-make-it-shorter",
+      "name": "Make it shorter",
+      "head": "m6",
+      "forkedFrom": "m2",
+      "model": {
+        "provider": "anthropic",
+        "id": "claude-haiku-5-5"
+      },
+      "createdAt": "2026-12-01T21:55:40.000Z",
+      "updatedAt": "2026-12-01T21:55:40.500Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "parentId": null,
+      "role": "user",
+      "text": "Plan the Friday launch.",
+      "createdAt": "2026-12-01T21:52:38.281Z"
+    },
+    {
+      "id": "m2",
+      "parentId": "m1",
+      "role": "assistant",
+      "text": "Here is a short launch plan.",
+      "createdAt": "2026-12-01T21:52:39.113Z",
+      "receiptId": "r1"
+    },
+    {
+      "id": "m3",
+      "parentId": "m2",
+      "role": "user",
+      "text": "Add a budget line.",
+      "createdAt": "2026-12-01T21:53:39.000Z"
+    },
+    {
+      "id": "m4",
+      "parentId": "m3",
+      "role": "assistant",
+      "text": "Add a budget line of $500.",
+      "createdAt": "2026-12-01T21:53:39.500Z",
+      "receiptId": "r2"
+    },
+    {
+      "id": "m5",
+      "parentId": "m2",
+      "role": "user",
+      "text": "Make it shorter.",
+      "createdAt": "2026-12-01T21:55:40.000Z"
+    },
+    {
+      "id": "m6",
+      "parentId": "m5",
+      "role": "assistant",
+      "text": "Doors open at nine. That is the launch.",
+      "createdAt": "2026-12-01T21:55:40.500Z",
+      "receiptId": "r3"
+    }
+  ],
+  "receipts": {
+    "r1": {
+      "id": "r1",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "threadId": "main",
+      "startedAt": "2026-12-01T21:52:39.000Z",
+      "finishedAt": "2026-12-01T21:52:39.113Z",
+      "request": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4096,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Plan the Friday launch.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_TEST_stage30_1",
+        "stopReason": "end_turn"
+      },
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 12
+      },
+      "cost": {
+        "actualCents": 0.0007,
+        "priceFileDate": "2026-11-03"
+      }
+    },
+    "r2": {
+      "id": "r2",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "threadId": "main",
+      "startedAt": "2026-12-01T21:53:39.300Z",
+      "finishedAt": "2026-12-01T21:53:39.500Z",
+      "request": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4096,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Plan the Friday launch.\"},{\"role\":\"assistant\",\"content\":\"Here is a short launch plan.\"},{\"role\":\"user\",\"content\":\"Add a budget line.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_TEST_stage30_2",
+        "stopReason": "end_turn"
+      },
+      "usage": {
+        "inputTokens": 30,
+        "outputTokens": 8
+      },
+      "cost": {
+        "actualCents": 0.0006,
+        "priceFileDate": "2026-11-03"
+      }
+    },
+    "r3": {
+      "id": "r3",
+      "provider": "anthropic",
+      "model": "claude-haiku-5-5",
+      "threadId": "thread-make-it-shorter",
+      "startedAt": "2026-12-01T21:55:40.200Z",
+      "finishedAt": "2026-12-01T21:55:40.500Z",
+      "request": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21"
+        },
+        "body": "{\"model\":\"claude-haiku-5-5\",\"max_tokens\":4096,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"Plan the Friday launch.\"},{\"role\":\"assistant\",\"content\":\"Here is a short launch plan.\"},{\"role\":\"user\",\"content\":\"Make it shorter.\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_TEST_stage30_3",
+        "stopReason": "end_turn"
+      },
+      "usage": {
+        "inputTokens": 26,
+        "outputTokens": 9
+      },
+      "cost": {
+        "actualCents": 0.0006,
+        "priceFileDate": "2026-11-03"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"model":"llama3.3:70b","messages":[{"role":"user","content":"[Image not sent: pixel.png. llama3.3:70b has no image vision.]\nWhat is this?"}],"stream":true,"options":{"num_predict":16384}}

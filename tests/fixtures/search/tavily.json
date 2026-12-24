@@ -1,0 +1,20 @@
+{
+  "query": "grapple search",
+  "answer": null,
+  "images": [],
+  "results": [
+    {
+      "title": "Grapple Search",
+      "url": "https://example.com/tavily",
+      "content": "Tavily returns short snippets with each result.",
+      "score": 0.9
+    },
+    {
+      "title": "Another result",
+      "url": "https://example.org/tavily",
+      "content": "Another relevant page.",
+      "score": 0.4
+    }
+  ],
+  "response_time": 0.42
+}

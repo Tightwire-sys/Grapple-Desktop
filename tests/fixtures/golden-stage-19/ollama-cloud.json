@@ -1,0 +1,87 @@
+{
+  "requests": [
+    "{\"model\":\"gpt-oss:120b\",\"messages\":[{\"role\":\"user\",\"content\":\"First question\"}],\"stream\":true,\"options\":{\"num_predict\":16384}}",
+    "{\"model\":\"gpt-oss:120b\",\"messages\":[{\"role\":\"user\",\"content\":\"First question\"},{\"role\":\"assistant\",\"content\":\"Hello there\"},{\"role\":\"user\",\"content\":\"Second question\"}],\"stream\":true,\"options\":{\"num_predict\":16384}}"
+  ],
+  "receipts": [
+    {
+      "id": "id-1",
+      "provider": "ollama-cloud",
+      "model": "gpt-oss:120b",
+      "ranOn": "ollama-cloud",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "https://ollama.com/api/chat",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"model\":\"gpt-oss:120b\",\"messages\":[{\"role\":\"user\",\"content\":\"First question\"}],\"stream\":true,\"options\":{\"num_predict\":16384}}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_GOLDEN_1",
+        "stopReason": "stop"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "answeredModel": "gpt-oss:120b",
+      "usage": {
+        "inputTokens": 1204,
+        "outputTokens": 388
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "estimatedCents": 0.04134,
+        "priceFileDate": "2026-12-02"
+      },
+      "estimate": {
+        "priceDate": "2026-12-02",
+        "offPeak": false
+      }
+    },
+    {
+      "id": "id-3",
+      "provider": "ollama-cloud",
+      "model": "gpt-oss:120b",
+      "ranOn": "ollama-cloud",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "https://ollama.com/api/chat",
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": "{\"model\":\"gpt-oss:120b\",\"messages\":[{\"role\":\"user\",\"content\":\"First question\"},{\"role\":\"assistant\",\"content\":\"Hello there\"},{\"role\":\"user\",\"content\":\"Second question\"}],\"stream\":true,\"options\":{\"num_predict\":16384}}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_GOLDEN_2",
+        "stopReason": "stop"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "answeredModel": "gpt-oss:120b",
+      "usage": {
+        "inputTokens": 1204,
+        "outputTokens": 388
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "estimatedCents": 0.04134,
+        "priceFileDate": "2026-12-02"
+      },
+      "estimate": {
+        "priceDate": "2026-12-02",
+        "offPeak": false
+      }
+    }
+  ],
+  "chat": "{\n  \"grapple\": 2,\n  \"id\": \"chat-1\",\n  \"title\": \"Golden chat\",\n  \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n  \"updatedAt\": \"2026-12-02T10:00:00.000Z\",\n  \"threads\": [\n    {\n      \"id\": \"main\",\n      \"name\": \"main\",\n      \"head\": \"assistant-4\",\n      \"forkedFrom\": null,\n      \"model\": {\n        \"provider\": \"ollama-cloud\",\n        \"id\": \"gpt-oss:120b\"\n      },\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"updatedAt\": \"2026-12-02T10:00:00.000Z\"\n    }\n  ],\n  \"messages\": [\n    {\n      \"id\": \"user-1\",\n      \"parentId\": null,\n      \"role\": \"user\",\n      \"text\": \"First question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-2\",\n      \"parentId\": \"user-1\",\n      \"role\": \"assistant\",\n      \"text\": \"Hello there\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-1\"\n    },\n    {\n      \"id\": \"user-3\",\n      \"parentId\": \"assistant-2\",\n      \"role\": \"user\",\n      \"text\": \"Second question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-4\",\n      \"parentId\": \"user-3\",\n      \"role\": \"assistant\",\n      \"text\": \"Hello there\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-3\"\n    }\n  ],\n  \"receipts\": {\n    \"id-1\": {\n      \"id\": \"id-1\",\n      \"provider\": \"ollama-cloud\",\n      \"model\": \"gpt-oss:120b\",\n      \"ranOn\": \"ollama-cloud\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"https://ollama.com/api/chat\",\n        \"headers\": {\n          \"content-type\": \"application/json\"\n        },\n        \"body\": \"{\\\"model\\\":\\\"gpt-oss:120b\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"}],\\\"stream\\\":true,\\\"options\\\":{\\\"num_predict\\\":16384}}\"\n      },\n      \"response\": {\n        \"status\": 200,\n        \"requestId\": \"req_GOLDEN_1\",\n        \"stopReason\": \"stop\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"answeredModel\": \"gpt-oss:120b\",\n      \"usage\": {\n        \"inputTokens\": 1204,\n        \"outputTokens\": 388\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"estimatedCents\": 0.04134,\n        \"priceFileDate\": \"2026-12-02\"\n      },\n      \"estimate\": {\n        \"priceDate\": \"2026-12-02\",\n        \"offPeak\": false\n      }\n    },\n    \"id-3\": {\n      \"id\": \"id-3\",\n      \"provider\": \"ollama-cloud\",\n      \"model\": \"gpt-oss:120b\",\n      \"ranOn\": \"ollama-cloud\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"https://ollama.com/api/chat\",\n        \"headers\": {\n          \"content-type\": \"application/json\"\n        },\n        \"body\": \"{\\\"model\\\":\\\"gpt-oss:120b\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"},{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"Hello there\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Second question\\\"}],\\\"stream\\\":true,\\\"options\\\":{\\\"num_predict\\\":16384}}\"\n      },\n      \"response\": {\n        \"status\": 200,\n        \"requestId\": \"req_GOLDEN_2\",\n        \"stopReason\": \"stop\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"answeredModel\": \"gpt-oss:120b\",\n      \"usage\": {\n        \"inputTokens\": 1204,\n        \"outputTokens\": 388\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"estimatedCents\": 0.04134,\n        \"priceFileDate\": \"2026-12-02\"\n      },\n      \"estimate\": {\n        \"priceDate\": \"2026-12-02\",\n        \"offPeak\": false\n      }\n    }\n  }\n}\n"
+}

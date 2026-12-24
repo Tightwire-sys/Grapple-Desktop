@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en" data-palette="blueprint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grapple · Pixel Art Studio v2 (Tauri Kit)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Grapple Pixel System v2 — Blueprint Tokens + Auto 3-Tone Shading (Tauri v2)
+   --------------------------------------------------------------------------
+   Change ONE variable (--px-accent) or [data-palette] / [data-theme] and
+   every splash screen, 3-tone desktop folder, receipt edge, empty state,
+   and 16px UI icon recolors systematically via CSS color-mix().
+   ========================================================================== */
+
+:root {
+  /* Blueprint Light Surface & Ink */
+  --px-bg: #F6F7F9;
+  --px-panel: #FFFFFF;
+  --px-sunk: #ECEEF2;
+  --px-line: #DCE0E6;
+  --px-line2: #C5CBD4;
+  --px-fg: #0E1420;
+  --px-mute: #515B6B;
+  --px-faint: #626B7A;
+
+  /* Core Brand & State Seeds */
+  --px-accent: #2B59FF;
+  --px-ok: #127A4B;
+  --px-warn: #B42318;
+
+  /* Automatic 3-Tone Pixel Shading Ramp (works with ANY custom --px-accent!) */
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 62%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 68%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 13%, var(--px-panel));
+  --px-surface: #FFFFFF;
+
+  --px-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --px-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --px-bg: #0F1217;
+    --px-panel: #161A21;
+    --px-sunk: #0B0E12;
+    --px-line: #262C36;
+    --px-line2: #363E4B;
+    --px-fg: #E6EAF0;
+    --px-mute: #9DA6B4;
+    --px-faint: #8A93A2;
+    --px-accent: #6B8CFF;
+    --px-ok: #4CC38A;
+    --px-warn: #FF7A6E;
+    --px-accent-hi: color-mix(in srgb, var(--px-accent) 68%, #FFFFFF);
+    --px-accent-lo: color-mix(in srgb, var(--px-accent) 55%, #000000);
+    --px-accent-soft: color-mix(in srgb, var(--px-accent) 18%, var(--px-panel));
+    --px-surface: #E6EAF0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --px-bg: #0F1217;
+  --px-panel: #161A21;
+  --px-sunk: #0B0E12;
+  --px-line: #262C36;
+  --px-line2: #363E4B;
+  --px-fg: #E6EAF0;
+  --px-mute: #9DA6B4;
+  --px-faint: #8A93A2;
+  --px-accent: #6B8CFF;
+  --px-ok: #4CC38A;
+  --px-warn: #FF7A6E;
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 68%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 55%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 18%, var(--px-panel));
+  --px-surface: #E6EAF0;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Built-in Accent Palettes (apply on <html> or any individual folder/card!)
+   ========================================================================== */
+
+[data-palette="blueprint"] { --px-accent: #2B59FF; }
+:root[data-theme="dark"] [data-palette="blueprint"],
+:root[data-theme="dark"][data-palette="blueprint"] { --px-accent: #6B8CFF; }
+
+[data-palette="emerald"] { --px-accent: #0F8A5F; }
+:root[data-theme="dark"] [data-palette="emerald"],
+:root[data-theme="dark"][data-palette="emerald"] { --px-accent: #3FD19C; }
+
+[data-palette="ember"] { --px-accent: #D94E1F; }
+:root[data-theme="dark"] [data-palette="ember"],
+:root[data-theme="dark"][data-palette="ember"] { --px-accent: #FF7B4D; }
+
+[data-palette="violet"] { --px-accent: #6D3DF5; }
+:root[data-theme="dark"] [data-palette="violet"],
+:root[data-theme="dark"][data-palette="violet"] { --px-accent: #A585FF; }
+
+[data-palette="amber"] { --px-accent: #B86B00; }
+:root[data-theme="dark"] [data-palette="amber"],
+:root[data-theme="dark"][data-palette="amber"] { --px-accent: #F5B041; }
+
+[data-palette="ink"] { --px-accent: #1B2230; }
+:root[data-theme="dark"] [data-palette="ink"],
+:root[data-theme="dark"][data-palette="ink"] { --px-accent: #D6DCE6; }
+
+/* Recompute derived ramp whenever a nested element overrides data-palette */
+[data-palette] {
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 64%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 62%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 15%, var(--px-panel));
+}
+
+/* ==========================================================================
+   Crisp Pixel Utilities & Grapple Chrome Decorations
+   ========================================================================== */
+
+.px-svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+.px-svg.px-block { display: block; }
+
+/* Home Desktop dot-matrix canvas (matches Grapple Files view) */
+.px-desktop-grid {
+  background-color: var(--px-bg);
+  background-image: radial-gradient(var(--px-line2) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Dotted rope horizontal divider */
+.px-rope-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--px-line2);
+}
+.px-rope-divider::before,
+.px-rope-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+}
+.px-rope-divider.px-accent { color: var(--px-accent); }
+
+/* Receipt card with crisp pixel-sawtooth bottom edge */
+.px-receipt-card {
+  position: relative;
+  background: var(--px-panel);
+  border: 1px solid var(--px-line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 16px 16px 14px;
+  font-family: var(--px-mono);
+  font-size: 11.5px;
+  color: var(--px-fg);
+}
+.px-receipt-edge {
+  display: block;
+  width: 100%;
+  height: 8px;
+  background:
+    linear-gradient(135deg, var(--px-panel) 50%, transparent 50%) 0 0 / 12px 8px repeat-x,
+    linear-gradient(225deg, var(--px-panel) 50%, transparent 50%) 0 0 / 12px 8px repeat-x;
+  filter: drop-shadow(0 1px 0 var(--px-line));
+}
+
+/* Tauri frameless splash window shell */
+.px-splash-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--px-panel);
+  color: var(--px-fg);
+  border: 1px solid var(--px-line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-family: var(--px-font);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.px-splash-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--px-line);
+}
+.px-splash-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--px-mono);
+  font-size: 11px;
+  color: var(--px-faint);
+}
+
+/* Pixel-stepped progress bar */
+.px-progress {
+  position: relative;
+  height: 6px;
+  background: var(--px-sunk);
+  border: 1px solid var(--px-line);
+  overflow: hidden;
+}
+.px-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--px-accent) 0 6px, transparent 6px 8px);
+  transition: width 120ms steps(8);
+}
+
+/* Model chip + Key Guard badge */
+.px-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--px-line2);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--px-mute);
+  background: var(--px-panel);
+}
+.px-chip.is-lit {
+  border-color: var(--px-accent);
+  color: var(--px-accent);
+  background: var(--px-accent-soft);
+}
+.px-chip.is-jolt { transform: translateX(2px); }
+
+.px-keyguard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--px-ok);
+  border-radius: 5px;
+  font-family: var(--px-mono);
+  font-size: 11px;
+  color: var(--px-ok);
+  background: color-mix(in srgb, var(--px-ok) 10%, var(--px-panel));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-progress-fill { transition: none; }
+}
+
+/* ==========================================================================
+   Multi-Hook Startup Logo Assembly Palette (7 semantic hook colors)
+   Automatically adapts to light/dark mode; hook 1 tracks --px-accent.
+   ========================================================================== */
+:root {
+  --px-hook-1: var(--px-accent);
+  --px-hook-2: #0F8A5F;
+  --px-hook-3: #D94E1F;
+  --px-hook-4: #6D3DF5;
+  --px-hook-5: #B86B00;
+  --px-hook-6: #0D7A8A;
+  --px-hook-7: #C42B6E;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --px-hook-1: var(--px-accent);
+    --px-hook-2: #3FD19C;
+    --px-hook-3: #FF7B4D;
+    --px-hook-4: #A585FF;
+    --px-hook-5: #F5B041;
+    --px-hook-6: #44C8DC;
+    --px-hook-7: #F06AA5;
+  }
+}
+:root[data-theme="dark"] {
+  --px-hook-1: var(--px-accent);
+  --px-hook-2: #3FD19C;
+  --px-hook-3: #FF7B4D;
+  --px-hook-4: #A585FF;
+  --px-hook-5: #F5B041;
+  --px-hook-6: #44C8DC;
+  --px-hook-7: #F06AA5;
+}
+
+/* Receipt proof stamps & composable folder overlays */
+.px-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--px-accent);
+  border-radius: 5px;
+  font-family: var(--px-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--px-accent);
+  background: var(--px-accent-soft);
+}
+.px-stamp.is-ok {
+  border-color: var(--px-ok);
+  color: var(--px-ok);
+  background: color-mix(in srgb, var(--px-ok) 11%, var(--px-panel));
+}
+.px-stamp.is-warn {
+  border-color: var(--px-warn);
+  color: var(--px-warn);
+  background: color-mix(in srgb, var(--px-warn) 11%, var(--px-panel));
+}
+.px-folder-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.px-folder-overlay {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  pointer-events: none;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--px-bg);color:var(--px-fg);font-family:var(--px-font);font-size:14px;line-height:1.55}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 20px 80px;display:flex;flex-direction:column;gap:30px}
+header{display:flex;flex-direction:column;gap:8px}
+h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-.01em}
+h2{margin:0;font-size:18px;font-weight:600}
+h3{margin:0;font-size:14px;font-weight:600}
+p{margin:0}
+.lede{color:var(--px-mute);max-width:74ch}
+.lab{font-family:var(--px-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--px-faint)}
+.bar{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding:10px 14px;background:var(--px-panel);border:1px solid var(--px-line);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.bar label{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--px-mute)}
+.swatches{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:22px;height:22px;border-radius:6px;border:2px solid transparent;cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:var(--px-fg);box-shadow:0 0 0 2px var(--px-panel) inset}
+select,button,input[type="color"]{font:inherit;font-size:12.5px;color:var(--px-fg);background:var(--px-panel);border:1px solid var(--px-line2);border-radius:6px;height:30px;padding:0 10px}
+input[type="color"]{width:34px;padding:2px;cursor:pointer}
+button{cursor:pointer}
+button:hover{border-color:var(--px-accent);color:var(--px-accent)}
+button[aria-pressed="true"]{border-color:var(--px-accent);color:var(--px-accent);background:var(--px-accent-soft)}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec-head{display:flex;flex-direction:column;gap:4px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--px-panel);border:1px solid var(--px-line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{background:var(--px-bg);border:1px solid var(--px-line);border-radius:8px;padding:16px;display:flex;align-items:center;justify-content:center;gap:18px;min-height:86px;overflow:hidden}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--px-mono);font-size:10.5px;padding:1px 6px;border:1px solid var(--px-line2);border-radius:4px;color:var(--px-mute)}
+.note{color:var(--px-mute);font-size:12.5px}
+.copy-btn{height:26px;padding:0 8px;font-size:11.5px;font-family:var(--px-mono)}
+/* Home Desktop Mat Live Demo */
+.desktop-demo{position:relative;padding:28px 24px;border:1px solid var(--px-line);border-radius:12px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:center}
+.desktop-mat{position:relative;border:1px solid color-mix(in srgb,var(--px-accent) 40%,var(--px-line));background:color-mix(in srgb,var(--px-accent) 6%,var(--px-panel));border-radius:10px;padding:26px 28px 20px;display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end}
+.desktop-mat .mat-lbl{position:absolute;top:8px;left:12px;font-family:var(--px-mono);font-size:11px;color:var(--px-mute)}
+.desk-item{display:flex;flex-direction:column;align-items:center;gap:6px;width:82px;text-align:center}
+.desk-item span{font-size:12px;color:var(--px-fg);line-height:1.25}
+.desk-item small{font-family:var(--px-mono);font-size:10.5px;color:var(--px-faint)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--px-fg);color:var(--px-panel);font-family:var(--px-mono);font-size:12px;padding:8px 14px;border-radius:8px;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:none}
+@media (max-width:540px){.grid-2,.grid-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="lab">Grapple v2 · App-Authentic Pixel System · Auto 3-Tone Color-Mix</span>
+    <h1>Grapple Pixel Studio &amp; Tauri Asset Kit</h1>
+    <p class="lede">45 handcrafted assets + 4 animated Tauri splash screens tailored to Grapple's actual shell: 3-tone shaded Home desktop folders &amp; files, serrated Receipt chrome, Key Guard, Logbook, Context Profiler, Rigging, Route, Guide, and Lookout. Pick any color below—<code>color-mix()</code> automatically derives highlights and shadows for every sprite.</p>
+  </header>
+
+  <div class="bar" role="group" aria-label="Theme and preview controls">
+    <div class="swatches">
+      <button class="swatch" data-pal="blueprint" title="Blueprint Blue" style="background:#2B59FF" aria-pressed="true"></button>
+      <button class="swatch" data-pal="emerald" title="Signal Emerald" style="background:#0F8A5F" aria-pressed="false"></button>
+      <button class="swatch" data-pal="ember" title="Ember Orange" style="background:#D94E1F" aria-pressed="false"></button>
+      <button class="swatch" data-pal="violet" title="Violet Studio" style="background:#6D3DF5" aria-pressed="false"></button>
+      <button class="swatch" data-pal="amber" title="Amber Gold" style="background:#B86B00" aria-pressed="false"></button>
+      <button class="swatch" data-pal="ink" title="Monochrome Ink" style="background:#1B2230" aria-pressed="false"></button>
+    </div>
+    <label>Custom <input id="custom-color" type="color" value="#2B59FF"></label>
+    <label>Icon scale <select id="icon-scale"><option value="1">1× (16px)</option><option value="2" selected>2× (32px)</option><option value="3">3× (48px)</option></select></label>
+    <label>Splash % <input id="splash-pct" type="range" min="0" max="100" value="65" style="width:90px"></label>
+    <span style="flex:1"></span>
+    <button id="motion-btn" type="button" aria-pressed="false">Pause motion</button>
+    <button id="theme-btn" type="button">Switch to dark</button>
+  </div>
+
+  
+  <!-- 0. FUN STARTUP LOGO ASSEMBLY ANIMATION -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">00 · Fun Startup Logo Animation · 7 Colored Hooks</span>
+      <h2>Grappling &ldquo;Grapple&rdquo; Into Place</h2>
+      <p class="lede">Each letter of the wordmark is hauled onto the baseline by a differently colored G-hook on a dotted rope (alternating top and bottom), then the main brand hook throws a line to catch the <code>G</code> and lock into the official logo.</p>
+    </div>
+    <div class="px-splash-shell" style="gap:14px">
+      <div class="px-splash-meta">
+        <span style="color:var(--px-fg);font-weight:600">STARTUP LOGO ASSEMBLY · 136×56</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="logo-replay" type="button" class="copy-btn">Replay</button>
+          <button id="logo-loop" type="button" class="copy-btn" aria-pressed="true">Loop: On</button>
+        </div>
+      </div>
+      <div class="px-splash-stage px-desktop-grid" style="padding:26px 16px">
+        <svg id="logo-assemble-svg" class="px-svg px-block" width="544" height="224" viewBox="0 0 136 56" shape-rendering="crispEdges" role="img" aria-label="Grapple startup logo animation"></svg>
+      </div>
+      <div class="px-splash-meta">
+        <span>Colors follow <code>--px-hook-1..7</code> (light &amp; dark aware) · hook 1 tracks <code>--px-accent</code></span>
+        <span id="logo-phase">hauling letters…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. TAURI SPLASH SCREENS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">01 · Tauri Startup, Providers, Demo &amp; Auto-Update</span>
+      <h2>Splash Screens (4 live variants)</h2>
+    </div>
+    <div class="grid-2" id="splash-grid"></div>
+  </section>
+
+  <!-- 2. HOME DESKTOP OBJECTS + LIVE MAT DEMO -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">02 · Home Desktop Canvas (32×32, Auto 3-Tone Shading)</span>
+      <h2>Desktop Objects &amp; Per-Folder Color Demo (10 objects)</h2>
+      <p class="lede">Notice how individual folders can carry their own <code>data-palette</code> while staying 100% consistent with light/dark mode.</p>
+    </div>
+    <div class="desktop-demo px-desktop-grid">
+      <div class="desktop-mat" id="desktop-mat-demo">
+        <span class="mat-lbl">starter · per-folder palettes</span>
+      </div>
+      <div style="width:240px">
+        <div class="px-receipt-card">
+          <div style="display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:8px;color:var(--px-accent);font-weight:600" id="rec-head"></div>
+          <div style="display:flex;justify-content:space-between;color:var(--px-mute)"><span>Model</span><span style="color:var(--px-fg)">claude-haiku-5-5</span></div>
+          <div style="display:flex;justify-content:space-between;color:var(--px-mute);margin-bottom:10px"><span>Total</span><span style="color:var(--px-fg);font-weight:600">0.046¢</span></div>
+          <div class="px-keyguard-pill" id="rec-kg"><span>Key redacted …fwAA</span></div>
+        </div>
+        <div class="px-receipt-edge"></div>
+      </div>
+    </div>
+    <div class="grid-4" id="desktop-grid"></div>
+  </section>
+
+  <!-- 3. GRAPPLE FEATURE ICONS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">03 · 16×16 Chunky Grid (Final Roadmap Feature Names)</span>
+      <h2>Signature Feature Icons (16 icons)</h2>
+    </div>
+    <div class="grid-4" id="icon-grid"></div>
+  </section>
+
+  <!-- 4. EMPTY STATES -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">04 · Multi-Channel 56×36 Scenes</span>
+      <h2>Empty States &amp; Feature Illustrations (6 scenes)</h2>
+    </div>
+    <div class="grid-3" id="empty-grid"></div>
+  </section>
+
+  <!-- 5. BRAND MARKS & DECORATIONS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">05 · Brand Marks, Dock Tiles &amp; Blueprint Chrome</span>
+      <h2>Marks &amp; Decorations (13 assets)</h2>
+    </div>
+    <div class="grid-4" id="decor-grid"></div>
+  </section>
+
+  <!-- 6. PROVIDER GLYPHS & RECEIPT PROOF STAMPS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">06 · Provider Chips &amp; Receipt Proof Stamps</span>
+      <h2>Providers (5) &amp; Receipt Stamps (6)</h2>
+      <p class="lede">Chunky 16×16 glyphs for Claude, Gemini, DeepSeek, Ollama, and Demo Mode, plus crisp rubber-stamp badges for the Receipt panel.</p>
+    </div>
+    <div class="card" style="gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" id="live-chips"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" id="live-stamps"></div>
+    </div>
+    <div class="grid-4" id="provider-grid"></div>
+  </section>
+
+  <!-- 7. WORKSPACE MICRO-ANIMATIONS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">07 · Workspace Micro-Animations (4 Live States)</span>
+      <h2>Key Guard, Highlight-to-Ask, Branch Promote &amp; Lookout</h2>
+    </div>
+    <div class="grid-4" id="micro-grid"></div>
+  </section>
+
+  <!-- 8. COMPOSABLE FOLDER OVERLAYS & TILEABLE DESKTOP WALLPAPERS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">08 · Home Desktop Overlays (12×12) &amp; Seamless Wallpapers (32×32)</span>
+      <h2>Folder Badges (6) &amp; Live Wallpaper Switcher (4)</h2>
+    </div>
+    <div class="card" style="gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <span class="lab">Wallpaper:</span>
+        <button type="button" class="copy-btn wall-btn" data-wall="wallDotGrid" aria-pressed="true">Dot Grid</button>
+        <button type="button" class="copy-btn wall-btn" data-wall="wallTopo" aria-pressed="false">Topo Contours</button>
+        <button type="button" class="copy-btn wall-btn" data-wall="wallCrosshair" aria-pressed="false">Crosshairs</button>
+        <button type="button" class="copy-btn wall-btn" data-wall="wallRopeWeave" aria-pressed="false">Rope Weave</button>
+      </div>
+      <div id="wall-stage" style="padding:26px 20px;border:1px solid var(--px-line);border-radius:10px;display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-end"></div>
+    </div>
+    <div class="grid-4" id="overlay-grid"></div>
+  </section>
+
+  <!-- 9. ONBOARDING & SAFETY SCENES + TAURI TRAY / DOCK PNG EXPORTS -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="lab">09 · Onboarding, Git Safety &amp; macOS Tray / Dock PNGs</span>
+      <h2>Safety Scenes (4) &amp; Tauri Native Icon Bundle</h2>
+      <p class="lede">Lossless nearest-neighbor PNGs exported to <code>tauri-icons/</code> (macOS template tray <code>16×16</code> / <code>32×32</code> + Dock icons <code>32px</code> to <code>1024px</code>).</p>
+    </div>
+    
+    <div class="card" style="gap:12px">
+      <div class="meta-row"><h3>Exported macOS Tray &amp; Dock PNGs (<code>tauri-icons/</code>)</h3><span class="tag">nearest-neighbor · lossless</span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-around;padding:16px;background:var(--px-bg);border:1px solid var(--px-line);border-radius:8px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><img src="tauri-icons/icon-64.png" width="64" height="64" style="image-rendering:pixelated;border-radius:12px" alt="Dock 64px"><span class="lab">Dock icon-64.png</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><img src="tauri-icons/icon-128.png" width="96" height="96" style="image-rendering:pixelated;border-radius:16px" alt="Dock 128px"><span class="lab">Dock icon-128.png</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="background:#EAECEF;padding:8px 14px;border-radius:8px;display:flex;gap:14px;align-items:center"><img src="tauri-icons/tray-idleTemplate@2x.png" width="24" height="24" style="image-rendering:pixelated" alt="Tray idle"><img src="tauri-icons/tray-activeTemplate@2x.png" width="24" height="24" style="image-rendering:pixelated" alt="Tray active"></div><span class="lab">macOS Menu Bar (idle / active)</span></div>
+      </div>
+    </div>
+
+    <div class="grid-2" id="onboarding-grid"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast">Copied SVG</div>
+
+<script>
+const ASSETS = [{"id": "deskFolderClosed", "name": "Project Folder (Closed)", "category": "desktop", "width": 32, "height": 32, "note": "3-tone shaded folder matching Grapple's Home desktop. Recolor per folder with data-palette.", "rows": ["................................", "................................", "................................", "................................", "...dddddddddd...................", "..dhhhhhhhhhhd..................", "..d##########dddddddddddddddd...", "..d##########################d..", "..dddddddddddddddddddddddddddd..", "..dhhhhhhhhhhhhhhhhhhhhhhhhhhd..", "..dhhhhhhhhhhhhhhhhhhhhhhhhhhd..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..dddddddddddddddddddddddddddd..", "...dddddddddddddddddddddddddd...", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskFolderOpen", "name": "Project Folder (Open)", "category": "desktop", "width": 32, "height": 32, "note": "Active / hovered desktop folder showing a white chat sheet tucked inside.", "rows": ["................................", "................................", "................................", "...dddddddddd...................", "..d##########d..................", "..d##########dddddddddddddddd...", "..d####wwwwwwwwwwwwwwwwww####d..", "..d####w================w####d..", "..d####w=##############=w####d..", "..d####w================w####d..", "..dddddddddddddddddddddddddddd..", ".dhhhhhhhhhhhhhhhhhhhhhhhhhhhhd.", ".dhhhhhhhhhhhhhhhhhhhhhhhhhhhhd.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", ".d############################d.", "..d##########################d..", "..dddddddddddddddddddddddddddd..", "...dddddddddddddddddddddddddd...", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskFolderAbout", "name": "Folder with about.md", "category": "desktop", "width": 32, "height": 32, "note": "Project folder pinned with an about.md context badge in the bottom-right corner.", "rows": ["................................", "................................", "................................", "................................", "...dddddddddd...................", "..dhhhhhhhhhhd..................", "..d##########dddddddddddddddd...", "..d##########################d..", "..dddddddddddddddddddddddddddd..", "..dhhhhhhhhhhhhhhhhhhhhhhhhhhd..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d##########################d..", "..d################@@@@@@@@@@d..", "..d################@wwwwwwww@d..", "..d################@w######w@d..", "..d################@wwwwwwww@d..", "..d################@w------w@d..", "..d################@wwwwwwww@d..", "..d################@w----www@d..", "..d################@wwwwwwww@d..", "..ddddddddddddddddd@@@@@@@@@@d..", "...dddddddddddddddddddddddddd...", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskChatFile", "name": "Chat File", "category": "desktop", "width": 32, "height": 32, "note": "Chats-as-files desktop icon matching Grapple's folded white page with blue text bars.", "rows": ["................................", "................................", "......@@@@@@@@@@@@@@@...........", ".....@wwwwwwwwwwwwwww@..........", ".....@wwwwwwwwwwwwwww@@.........", ".....@wwwwwwwwwwwwwww@=@........", ".....@wwwwwwwwwwwwwww@==@.......", ".....@wwwwwwwwwwwwwww@@@@@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www#############www@......", ".....@www#############www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www#############www@......", ".....@www#############www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www#########wwwwwww@......", ".....@www#########wwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www-------------www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www---------wwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@@@@@@@@@@@@@@@@@@@@@......", "......===================.......", "................................", "................................", "................................", "................................"]}, {"id": "deskBranchChat", "name": "Branched Chat File", "category": "desktop", "width": 32, "height": 32, "note": "Chat file containing nested side threads / branches.", "rows": ["................................", "................................", "......@@@@@@@@@@@@@@@...........", ".....@wwwwwwwwwwwwwww@..........", ".....@wwwwwwwwwwwwwww@@.........", ".....@wwwwwwwwwwwwwww@=@........", ".....@wwwwwwwwwwwwwww@==@.......", ".....@wwwwwwwwwwwwwww@@@@@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwww###wwwwwwwwwwww@......", ".....@wwww###wwwwwwwwwwww@......", ".....@wwwww##wwwwwwwwwwww@......", ".....@wwwww##wwww###wwwww@......", ".....@wwwww##wwww###wwwww@......", ".....@wwwww##www##wwwwwww@......", ".....@wwwww######wwwwwwww@......", ".....@wwwww##wwwwwwwwwwww@......", ".....@wwwww##wwwwwwwwwwww@......", ".....@wwwww##wwww+++wwwww@......", ".....@wwwww##wwww+++wwwww@......", ".....@wwwww##www++wwwwwww@......", ".....@wwwww##++wwwwwwwwww@......", ".....@wwww###wwwwwwwwwwww@......", ".....@wwww###wwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@@@@@@@@@@@@@@@@@@@@@......", "......===================.......", "................................", "................................", "................................", "................................"]}, {"id": "deskAboutMd", "name": "about.md Note", "category": "desktop", "width": 32, "height": 32, "note": "Folder context note (about.md) with an accent pin header.", "rows": ["................................", "................................", "..............####..............", ".............######.............", ".....@@@@@@@@@@@@@@@@@@@@@......", ".....@###################@......", ".....@###################@......", ".....@###################@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www@@@@@@wwwwwwwwww@......", ".....@www@@@@@@wwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www-------------www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www-------------www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www---------wwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www-------------www@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@www######wwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@wwwwwwwwwwwwwwwwwww@......", ".....@@@@@@@@@@@@@@@@@@@@@......", "......===================.......", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskRouteFile", "name": "Route (Saved Workflow)", "category": "desktop", "width": 32, "height": 32, "note": "Repeatable Route (code + narrow model calls) depicted as a fixed-line blueprint card.", "rows": ["................................", "................................", "....dddddddddddddddddddddddd....", "...dssssssssssssssssssssssssd...", "...ds======================sd...", "...dssssssssssssssssssssssssd...", "...dssss####ssssssssssssssssd...", "...dssss#hh#ssssssssssssssssd...", "...dssss####ssssssssssssssssd...", "...dsssss##sssssssssssssssssd...", "...dsssss##sssssssssssssssssd...", "...dsssss##..##..##sssssssssd...", "...dsssss##..##..##sssssssssd...", "...dsssssssssssss####sssssssd...", "...dsssssssssssss#hh#sssssssd...", "...dsssssssssssss####sssssssd...", "...dssssssssssssss##ssssssssd...", "...dssssssssssssss##ssssssssd...", "...dssssssssssssss##..##ssssd...", "...dssssssssssssss##..##ssssd...", "...dssssssssssssssssss++++ssd...", "...dssssssssssssssssss+ww+ssd...", "...dssssssssssssssssss++++ssd...", "...dssssssssssssssssssssssssd...", "...ds======================sd...", "...dssssssssssssssssssssssssd...", "....dddddddddddddddddddddddd....", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskLogbook", "name": "Logbook (Call History)", "category": "desktop", "width": 32, "height": 32, "note": "Bound ledger book for call history, spend, and receipts.", "rows": ["................................", "................................", ".....dddddddddddddddddddddd.....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@###hhhhhhhhhhhh###@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@###wwwwwwwwwwww###@@d....", "....d@@###w----------w###@@d....", "....d@@###wwwwwwwwwwww###@@d....", "....d@@###w--------www###@@d....", "....d@@###wwwwwwwwwwww###@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@##################@@d....", "....d@@wwwwwwwwwwwwwwwwww@@d....", "....d@@==================@@d....", "....d@@wwwwwwwwwwwwwwwwww@@d....", ".....dddddddddd!!dddddddddd.....", "...............!!...............", "...............!!...............", "................................", "................................", "................................"]}, {"id": "deskMemoryVault", "name": "Memory Vault (MCP)", "category": "desktop", "width": 32, "height": 32, "note": "Local encrypted memory shared across Claude, Gemini, DeepSeek, Ollama, and MCP.", "rows": ["................................", "................................", "................................", "...........@@@@@@@@@@...........", ".........@@----------@@.........", "........@@............@@........", "........@@............@@........", "........@@............@@........", "........@@............@@........", "......@@@@@@@@@@@@@@@@@@@@......", ".....@ssssssssssssssssssss@.....", ".....@s------------------s@.....", ".....@s------------------s@.....", ".....@ssssssss++++ssssssss@.....", ".....@sssssss++++++sssssss@.....", ".....@sssssss++ww++sssssss@.....", ".....@sssssss++ww++sssssss@.....", ".....@sssssss++++++sssssss@.....", ".....@ssssssss++++ssssssss@.....", ".....@sssssssss++sssssssss@.....", ".....@sssssssss++sssssssss@.....", ".....@sssssssss++sssssssss@.....", ".....@s------------------s@.....", ".....@ssssssssssssssssssss@.....", "......@@@@@@@@@@@@@@@@@@@@......", ".......==================.......", "................................", "................................", "................................", "................................", "................................", "................................"]}, {"id": "deskTrash", "name": "30-Day Trash Bin", "category": "desktop", "width": 32, "height": 32, "note": "Home dock trash bin for safely parked chats (30-day recovery).", "rows": ["................................", "................................", "................................", "...........@@@@@@@@@@...........", "..........@@........@@..........", "......@@@@@@@@@@@@@@@@@@@@......", ".....@--------------------@.....", ".....@@@@@@@@@@@@@@@@@@@@@@.....", ".......@================@.......", ".......@=--------------=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--@@--@@--@@--=@.......", ".......@=--------------=@.......", ".......@================@.......", "........@@@@@@@@@@@@@@@@........", "................................", "................................", "................................", "................................", "................................", "................................", "................................"]}, {"id": "iconThrow", "name": "Throw (Send)", "category": "icon", "width": 16, "height": 16, "note": "Accepted horizontal G-hook for the Throw / Send action.", "rows": ["................", "................", "................", "................", ".###............", "##.##########...", "##.###########..", ".###.........##.", "..............##", "........##....##", "........####..##", ".........##...##", "..........##.##.", "...........###..", "................", "................"]}, {"id": "iconReceipt", "name": "Receipt", "category": "icon", "width": 16, "height": 16, "note": "Serrated paper receipt showing exact payload sent and cost in cents.", "rows": ["................", "..@@@@@@@@@@@@..", "..@wwwwwwwwww@..", "..@w########w@..", "..@wwwwwwwwww@..", "..@w--------w@..", "..@wwwwwwwwww@..", "..@w------www@..", "..@wwwwwwwwww@..", "..@w====++++w@..", "..@wwwwwwwwww@..", "..@w@@w@@w@@w@..", "..@@..@@..@@.@..", "................", "................", "................"]}, {"id": "iconLogbook", "name": "Logbook", "category": "icon", "width": 16, "height": 16, "note": "Call history ledger of every run, model, and spend.", "rows": ["................", "..@@@@@@@@@@@@..", "..@##wwwwwwww@..", "..@##w------w@..", "..@##wwwwwwww@..", "..@##w------w@..", "..@##wwwwwwww@..", "..@##w----www@..", "..@##wwwwwwww@..", "..@##w------w@..", "..@##wwwwwwww@..", "..@@@@@@@@@@@@..", "......##........", "......##........", "................", "................"]}, {"id": "iconContextProfiler", "name": "Context Profiler", "category": "icon", "width": 16, "height": 16, "note": "Segmented bar showing System, Memory, Files, and History token share.", "rows": ["................", ".@@@@@@@@@@@@@@.", ".@wwwwwwwwwwww@.", ".@w##########w@.", ".@w##########w@.", ".@wwwwwwwwwwww@.", ".@w++++++----w@.", ".@w++++++----w@.", ".@wwwwwwwwwwww@.", ".@w####ssssssw@.", ".@w####ssssssw@.", ".@wwwwwwwwwwww@.", ".@@@@@@@@@@@@@@.", "................", "................", "................"]}, {"id": "iconKeyGuard", "name": "Key Guard", "category": "icon", "width": 16, "height": 16, "note": "Masks API keys before leaving your machine and restores them in tool calls.", "rows": ["................", "....++++++++....", "..++++++++++++..", "..++ssssssss++..", "..++ss++++ss++..", "..++s++ss++s++..", "..++s++++++s++..", "..++ss++++ss++..", "...++ss++ss++...", "...++ss++ss++...", "....++ssss++....", ".....++++++.....", "......++++......", ".......++.......", "................", "................"]}, {"id": "iconMemory", "name": "Memory (MCP)", "category": "icon", "width": 16, "height": 16, "note": "Local encrypted facts shared across all providers and MCP.", "rows": ["................", "......####......", ".....##ss##.....", "......####......", ".......##.......", "....########....", ".......##.......", "..###..##..###..", ".##s##.##.##s##.", "..###..##..###..", ".......##.......", ".....######.....", "....##ssss##....", ".....######.....", "................", "................"]}, {"id": "iconBudgets", "name": "Budgets / Breaker", "category": "icon", "width": 16, "height": 16, "note": "Quiet spend limits and per-task circuit breaker.", "rows": ["................", "....@@@@@@@@....", "..@@ssssssss@@..", ".@@ss######ss@@.", ".@ss##ssssss##@.", "@ss##ssssssssss@", "@ss##ssssssssss@", "@ss##ssssssssss@", "@ss##ssssss!!!!@", ".@ss##sssss!!!!@", ".@@ss######!!!!@", "..@@sssssss!!!!@", "....@@@@@@@!!!!.", "................", "................", "................"]}, {"id": "iconGearCheck", "name": "Gear Check (Preflight)", "category": "icon", "width": 16, "height": 16, "note": "Opt-in preflight cost & payload check before sending.", "rows": ["................", ".....@@@@@@.....", "..@@@######@@@..", "..@wwwwwwwwww@..", "..@w++w-----w@..", "..@w++w-----w@..", "..@wwwwwwwwww@..", "..@w++w-----w@..", "..@w++w-----w@..", "..@wwwwwwwwww@..", "..@w##w---www@..", "..@w##w---www@..", "..@wwwwwwwwww@..", "..@@@@@@@@@@@@..", "................", "................"]}, {"id": "iconRigging", "name": "Rigging (Routing)", "category": "icon", "width": 16, "height": 16, "note": "If-then routing rules sending short prompts to cheap models and hard ones to strong models.", "rows": ["................", "...........##...", "..........####..", ".......####..##.", "......##........", ".....##.........", ".####...........", "##.####.........", "##.####.........", ".####...........", ".....++.........", "......++........", ".......++++..++.", "..........++++..", "...........++...", "................"]}, {"id": "iconRoute", "name": "Route (Recipe)", "category": "icon", "width": 16, "height": 16, "note": "Fixed-line repeatable workflow (code + narrow LLM surface).", "rows": ["................", "..####..........", "..#ww#..........", "..####..........", "....##..........", "....##..##......", "........####....", "........#ww#....", "........####....", "..........##....", "..........##....", "..........++++..", "..........+ww+..", "..........++++..", "................", "................"]}, {"id": "iconGuide", "name": "Guide (Explorer)", "category": "icon", "width": 16, "height": 16, "note": "Floating explorer bar & agent that manages chats and folders.", "rows": ["................", "....@@@@@@@@....", "..@@ssssssss@@..", ".@@sssss##sss@@.", ".@sssss###ssss@.", "@sssss####sssss@", "@ssss####ssssss@", "@sss####sssssss@", "@sss###ssssssss@", ".@ss##ssssssss@.", ".@@ssssssssss@@.", "..@@ssssssss@@..", "....@@@@@@@@....", "................", "................", "................"]}, {"id": "iconLookout", "name": "Lookout (Watcher)", "category": "icon", "width": 16, "height": 16, "note": "Quiet ambient watcher that notices repeated patterns and offers a Route.", "rows": ["................", "................", "................", ".....@@@@@@.....", "...@@wwwwww@@...", "..@www####www@..", ".@www######www@.", "@www###@@###www@", "@www###@@###www@", ".@www######www@.", "..@www####www@..", "...@@wwwwww@@...", ".....@@@@@@.....", "................", "................", "................"]}, {"id": "iconBranch", "name": "Threads / Branches", "category": "icon", "width": 16, "height": 16, "note": "Main thread with nested side threads that can be promoted.", "rows": ["................", "..####..........", "..#ww#..........", "..####..........", "...##...........", "...##.....####..", "...##.....#ww#..", "...##.....####..", "...##....##.....", "...#######......", "...##...........", "...##...........", "..####..........", "..#ww#..........", "..####..........", "................"]}, {"id": "iconHighlightAsk", "name": "Highlight to Ask", "category": "icon", "width": 16, "height": 16, "note": "Select text to hook a side question on a cheap model with its own mini receipt.", "rows": ["................", ".--------------.", "................", ".ssssssssssssss.", ".s@@@@@@@@@@@@s.", ".s@@@@@@@@@@@@s.", ".ssssssssssssss.", "................", ".------...###...", ".........##.##..", "........##...##.", ".........##.##..", "..........###...", "................", "................", "................"]}, {"id": "iconTearOff", "name": "Open in New Window", "category": "icon", "width": 16, "height": 16, "note": "Pop any tab into its own Tauri v2 window.", "rows": ["................", "......##########", "......#ssssssss#", "......#ssss##ss#", "..@@@@#sss###ss#", "..@ww@#ss##s#ss#", "..@ww@#s##sssss#", "..@ww@##########", "..@wwwwwwww@....", "..@wwwwwwww@....", "..@wwwwwwww@....", "..@wwwwwwww@....", "..@@@@@@@@@@....", "................", "................", "................"]}, {"id": "iconOllamaLocal", "name": "Ollama (Local $0)", "category": "icon", "width": 16, "height": 16, "note": "Free on-device local models through Ollama\u2014no API key needed.", "rows": ["................", ".@@@@@@@@@@@@@@.", ".@ssssssssssss@.", ".@s++s++ssssss@.", ".@ssssssssssss@.", ".@ssss++++ssss@.", ".@ssss++++ssss@.", ".@ssssssssssss@.", ".@@@@@@@@@@@@@@.", "......@@@@......", "......@@@@......", "...@@@@@@@@@@...", "...@@@@@@@@@@...", "................", "................", "................"]}, {"id": "emptyNewTab", "name": "New Tab \u2014 Ready to Throw", "category": "empty", "width": 56, "height": 36, "note": "Spool and horizontal G-hook poised beside a fresh chat file on the dot-grid.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", "....................................@@@@@@@@@@..........", "...................................@wwwwwwwwww@.........", "..........@@@@@@@@.................@wwwwwwwwww@@........", "..........@@@@@@@@.................@wwwwwwwwww@=@.......", "...........##--##..................@wwwwwwwwww@@@@......", "...........######..................@ww######wwwwww@.....", "...........##--##..................@wwwwwwwwwwwwww@.....", "...........######..................@ww----------ww@.....", "...........##--##......###.........@wwwwwwwwwwwwww@.....", "...........######.....##.##########@ww--------wwww@.....", "...........##--##.....##.###########wwwwwwwwwwwwww@.....", "..........@@@@@@@@.....###.........##wwwwwwwwwwwww@.....", "..........@@@@@@@@..................##wwwwwwwwwwww@.....", "..............................##....##wwwwwwwwwwww@.....", "..............##..##..##..##..####..##@@@@@@@@@@@@@.....", "..............##..##..##..##...##...##=============.....", "................................##.##...................", ".................................###....................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........==..........==..........==..........==..........", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "emptyReceipt", "name": "Empty Receipt Panel", "category": "empty", "width": 56, "height": 36, "note": "Blank serrated receipt slip waiting for your first reply's payload and cost.", "rows": ["========================================================", "........................................................", "........................................................", "..................@@@@@@@@@@@@@@@@@@@@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww####ww--------ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww==============ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww------....----ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww------....----ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww------....----ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww==============ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww@@@@......####ww@..................", "..................@ww@@@@......####ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@ww++++++++++++++ww@..................", "..................@ww+ssssssssssss+ww@..................", "..................@ww++++++++++++++ww@..................", "..................@wwwwwwwwwwwwwwwwww@..................", "..................@w@@w@@w@@w@@w@@w@@w..................", "..................@@..@@..@@..@@..@@..@.................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "emptyKeyGuard", "name": "Key Guard \u2014 Masked on the Wire", "category": "empty", "width": 56, "height": 36, "note": "API key enters the green Key Guard shield and leaves redacted (\u2022\u2022\u2022\u2022) over the wire.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", ".......................++++++++++.......................", ".....................++++++++++++++.....................", ".....................++ssssssssss++.....................", ".....................++ss++++++ss++.....................", "......####...........++s++ssss++s++.....................", ".....##..##..........++s++++++++s++.....................", "....##....#########..++ss++++++ss++..--..--..++++++.....", "....##....#########..++sss++++sss++..--..--..+ssss+.....", ".....##..##....##@#...++ss++++ss++...........+s++s+.....", "......####.....##@#...++ss++++ss++...........+ssss+.....", "...............##......++ssssss++............++++++.....", "........................++++++++........................", ".........................++++++.........................", "..........................++++..........................", "...........................++...........................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "emptyBudgetTrip", "name": "Budgets \u2014 Circuit Breaker Caught", "category": "empty", "width": 56, "height": 36, "note": "A runaway task caught cleanly by your spend limit brake before overspending.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "......................................!!!!..............", "......................................!!!!..............", "......................................!!!!..............", "......................................!!!!..............", "........................................................", "......................................!!!!..............", "......................................!!!!..............", "........................................................", "........................###...........@@@@..............", ".......................##.##########..@@@@..............", "......##..##..##..##...##.###########.@@@@..............", "......##..##..##..##....###.........##@@@@..............", ".....................................#@@@@..............", "...............................##....#@@@@..............", "...............................####..#@@@@..............", "................................##...#@@@@..............", ".................................##.##@@@@..............", "..................................###.@@@@..............", "......................................@@@@..............", "....................................@@@@@@@@............", "....................................@@@@@@@@............", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "emptyContextFull", "name": "Context Profiler \u2014 Window Breakdown", "category": "empty", "width": 56, "height": 36, "note": "Visualizes System prompt, Memory, Files, and History filling the context window.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "..........@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@..........", "..........@wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@w######w++++++++w######w--------ww@..........", "..........@wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww@..........", "..........@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@..........", "........................................................", ".............##........++......##......--...............", ".............##........++......##......--...............", "..........######....++++++++.######.--------............", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "emptyNoSearch", "name": "Home / Guide \u2014 Nothing Matched", "category": "empty", "width": 56, "height": 36, "note": "Hook dangling over empty desktop folder slots with a floating question mark.", "rows": ["========================================================", "..........................##............................", "..........................##............................", "........................................................", "..........................##............................", "..........................##............................", "........................................................", "..........................##............................", "..........................##............................", "........................................................", ".........................####............@@@@...........", "........................##..##..........@@..@@..........", "........................##..##..............@@..........", ".........................####.............@@............", "..........................##..............@@............", "..........................##............................", "......................##..##..............@@............", "......................##..##............................", "......................###.##............................", ".......................#####............................", "........................###.............................", "........................................................", "........................................................", "........--------........--------........--------........", "........-======-........-======-........-======-........", "........-======-........-======-........-======-........", "........--------........--------........--------........", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "hookHorizontal", "name": "Barbed Crook (Horizontal G)", "category": "brand", "width": 16, "height": 16, "note": "Accepted top-bar logo & in-flight hook.", "rows": ["................", "................", "................", "................", ".###............", "##.##########...", "##.###########..", ".###.........##.", "..............##", "........##....##", "........####..##", ".........##...##", "..........##.##.", "...........###..", "................", "................"]}, {"id": "hookDiagonal", "name": "Barbed Crook (Diagonal G)", "category": "brand", "width": 16, "height": 16, "note": "Diagonal G-hook with ring and rope tail for app icons and stamps.", "rows": ["................", "..........###...", ".........##.##..", "........##...##.", ".......##....##.", "......##....##..", ".....##...###...", "....##....##....", "..####....#.....", ".##..##.........", ".##..#..........", "..###...........", ".##.............", "##..............", "................", "................"]}, {"id": "hookTwoProng", "name": "Two-Prong Grapnel (I)", "category": "brand", "width": 16, "height": 16, "note": "Secondary double-prong grapnel mark.", "rows": ["................", "..........###...", ".........##.##..", "........##...##.", ".......##.##.##.", "......##..#.##..", ".....##..##.##..", "....##.....#....", "..####..........", ".##..##.........", ".##..#..........", "..###...........", ".##.............", "##..............", "................", "................"]}, {"id": "appIconBlueprint", "name": "App Icon Tile (Blueprint)", "category": "brand", "width": 32, "height": 32, "note": "32px framed Tauri icon tile with blueprint rivets and soft accent field.", "rows": ["..dddddddddddddddddddddddddddd..", ".dssssssssssssssssssssssssssssd.", "dss--ssssssssssssssssssssss--ssd", "dss--ssssssssssssssssssssss--ssd", "dssssssssssssssssssssssssssssssd", "dssssssssssssssssssssssssssssssd", "dssssssssssssssssssss####ssssssd", "dsssssssssssssssssss##ss##sssssd", "dssssssssssssssssss##ssss##ssssd", "dsssssssssssssssss##ssssss##sssd", "dssssssssssssssss##ssssss##ssssd", "dsssssssssssssss##ssssss##sssssd", "dssssssssssssss##ssss####ssssssd", "dsssssssssssss##sssss###sssssssd", "dssssssssssss##ssssss##ssssssssd", "dsssssssssss##sssssssssssssssssd", "dsssssssss#####ssssssssssssssssd", "dssssssss##sss##sssssssssssssssd", "dsssssss##sssss##ssssssssssssssd", "dsssssss##ssss##sssssssssssssssd", "dssssssss######ssssssssssssssssd", "dsssssss##sssssssssssssssssssssd", "dssssss##ssssssssssssssssssssssd", "dsssss##sssssssssssssssssssssssd", "dssss##ssssssssssssssssssssssssd", "dssssssssssssssssssssssssssssssd", "dssssssssssssssssssssssssssssssd", "dss--ssssssssssssssssssssss--ssd", "dss--ssssssssssssssssssssss--ssd", "dssssssssssssssssssssssssssssssd", ".dssssssssssssssssssssssssssssd.", "..dddddddddddddddddddddddddddd.."]}, {"id": "appIconSolid", "name": "App Icon Tile (3-Tone Dock)", "category": "brand", "width": 32, "height": 32, "note": "3-tone shaded macOS/Windows dock icon tile with bright top bevel and crisp white hook.", "rows": ["..dddddddddddddddddddddddddddd..", ".dhhhhhhhhhhhhhhhhhhhhhhhhhhhhd.", "dh#ss######################ss#hd", "dh#ss######################ss#hd", "d##############################d", "d##############################d", "d####################wwww######d", "d###################ww##ww#####d", "d##################ww####ww####d", "d#################ww######ww###d", "d################ww######ww####d", "d###############ww######ww#####d", "d##############ww####wwww######d", "d#############ww#####www#######d", "d############ww######ww########d", "d###########ww#################d", "d#########wwwww################d", "d########ww###ww###############d", "d#######ww#####ww##############d", "d#######ww####ww###############d", "d########wwwwww################d", "d#######ww#####################d", "d######ww######################d", "d#####ww#######################d", "d####ww########################d", "d##############################d", "d##############################d", "d##ss######################ss##d", "d##ss######################ss##d", "d##############################d", ".dddddddddddddddddddddddddddddd.", "..dddddddddddddddddddddddddddd.."]}, {"id": "decorReceiptEdge", "name": "Receipt Sawtooth Edge", "category": "decoration", "width": 16, "height": 6, "note": "Tileable pixel-serrated bottom edge for Grapple's Receipt panel.", "rows": ["wwwwwwwwwwwwwwww", "wwwwwwwwwwwwwwww", "w-wwwww--wwwww-w", "..w-ww-..-ww-w..", "...w--....--w...", "....-......-...."]}, {"id": "decorKeyGuardPill", "name": "Key Guard Redact Badge", "category": "decoration", "width": 16, "height": 12, "note": "Tiny masked-key icon for the green 'Key redacted \u2026fwAA' pill inside Receipts.", "rows": ["................", ".++++++++++++++.", "+ssssssssssssss+", "+ss++sssss++sss+", "+s+ss+sss++++ss+", "+s+ss+++++ss+ss+", "+ss++sssss++sss+", "+ssssssssssssss+", ".++++++++++++++.", "................", "................", "................"]}, {"id": "decorCornerTL", "name": "Desktop Mat Corner Bracket", "category": "decoration", "width": 16, "height": 16, "note": "Mirror via flipX / flipY to frame project mats (e.g. 'starter') on the Home canvas.", "rows": ["##########......", "##########......", "##..............", "##..............", "##..--..........", "##..--..........", "##..............", "##..............", "##..............", "##..............", "................", "................", "................", "................", "................", "................"]}, {"id": "decorKnotDivider", "name": "Rope Divider Knot", "category": "decoration", "width": 32, "height": 10, "note": "Drop inside .px-rope-divider between Receipt sections or New Tab groups.", "rows": ["................................", "................................", "............########............", "...........##......##...........", "..--..--..##..####..##..--..--..", "..--..--..##..####..##..--..--..", "...........##......##...........", "............########............", "................................", "................................"]}, {"id": "decorRivet", "name": "Blueprint Rivet", "category": "decoration", "width": 12, "height": 12, "note": "Subtle technical corner rivet for splash shells and settings cards.", "rows": ["............", "............", "..--------..", "..-ssssss-..", "..-ss##ss-..", "..-ss##ss-..", "..-ssssss-..", "..--------..", "............", "............", "............", "............"]}, {"id": "decorSparkCluster", "name": "Tension Spark Cluster", "category": "decoration", "width": 24, "height": 16, "note": "Ambient accent sparks for onboarding headers and splash corners.", "rows": ["........................", "......##................", ".....#hh#...............", "....#hhhh#..............", ".....#hh#.........ss....", "......##.........ssss...", "..................ss....", "........................", "............##..........", "...........#hh#.........", "............##..........", "....ss..................", "...ssss.................", "....ss..............##..", "...................#hh#.", "....................##.."]}, {"id": "decorBadgeOk", "name": "Provider Status \u2014 Ready", "category": "decoration", "width": 8, "height": 8, "note": "Crisp 8px pixel status dot for connected / local Ollama providers.", "rows": ["..++++..", ".++++++.", "++ssss++", "++ssss++", "++ssss++", "++ssss++", ".++++++.", "..++++.."]}, {"id": "decorBadgeWarn", "name": "Provider Status \u2014 Snag", "category": "decoration", "width": 8, "height": 8, "note": "Crisp 8px pixel warning dot for snag / tripped budget breaker.", "rows": ["..!!!!..", ".!!!!!!.", "!!....!!", "!!..!.!!", "!!..!.!!", "!!....!!", ".!!!!!!.", "..!!!!.."]}, {"id": "providerClaude", "name": "Claude", "category": "provider", "width": 16, "height": 16, "note": "Chunky sunburst glyph for Claude model chips, Rigging rules, and Receipts.", "rows": ["................", ".......##.......", "..##...##...##..", "...##..##..##...", "....########....", "....########....", ".##############.", ".##############.", "....########....", "....########....", "...##..##..##...", "..##...##...##..", ".......##.......", "................", "................", "................"]}, {"id": "providerGemini", "name": "Gemini", "category": "provider", "width": 16, "height": 16, "note": "Chunky 4-point star glyph for Gemini model chips and Receipts.", "rows": ["................", ".......##.......", "......####......", "......####......", ".....##hh##.....", "....##hhhh##....", "..###hhhhhh###..", ".####hhhhhh####.", "..###hhhhhh###..", "....##hhhh##....", ".....##hh##.....", "......####......", "......####......", ".......##.......", "................", "................"]}, {"id": "providerDeepSeek", "name": "DeepSeek", "category": "provider", "width": 16, "height": 16, "note": "Chunky pixel whale/wave glyph for DeepSeek model chips.", "rows": ["................", "................", "................", ".....######.....", "...##########...", "..###ww#######..", ".####@@########.", ".##############.", ".###########..##", "..#########..###", "...#######..###.", ".....#########..", "................", "..--..--..--..--", "................", "................"]}, {"id": "providerOllama", "name": "Ollama (Local)", "category": "provider", "width": 16, "height": 16, "note": "Chunky local llama silhouette in ok green (free, on-device, no key).", "rows": ["................", "....++..++......", "....++..++......", "....++++++......", "....+w++w+......", "....++++++......", ".....++++.......", ".....++++++++++.", ".....+++++++++++", ".....++++++++++.", ".....++......++.", ".....++......++.", ".....++......++.", "................", "................", "................"]}, {"id": "providerDemo", "name": "Demo Mode ($0)", "category": "provider", "width": 16, "height": 16, "note": "$0 practice provider badge for Phase 4 onboarding and test fixtures.", "rows": ["................", "..++++++++++++..", ".+ssssssssssss+.", "+ss++ssss++++ss+", "+s++++ss++ss++s+", "+s++ssss++ss++s+", "+ss++sss++ss++s+", "+sss++ss++ss++s+", "+s++++ss++ss++s+", "+ss++ssss++++ss+", ".+ssssssssssss+.", "..++++++++++++..", "................", "................", "................", "................"]}, {"id": "stampCacheHit", "name": "CACHE HIT", "category": "stamp", "width": 16, "height": 12, "note": "Green savings bolt for cached prompt tokens in the Receipt.", "rows": ["................", "........++++....", ".......++++.....", "......++++......", ".....++++++++...", "....+++++++++...", ".......++++.....", "......++++......", ".....++++.......", "....++++........", "................", "................"]}, {"id": "stampKeyRedacted", "name": "KEY REDACTED", "category": "stamp", "width": 16, "height": 12, "note": "Key Guard shield stamp confirming secrets were masked before leaving.", "rows": ["....++++++++....", "..++++++++++++..", "..++ssssssss++..", "..++s++ss++s++..", "..++s++++++s++..", "..++ss++++ss++..", "...++ss++ss++...", "....++ssss++....", ".....++++++.....", "......++++......", ".......++.......", "................"]}, {"id": "stampMemoryUsed", "name": "MEMORY USED", "category": "stamp", "width": 16, "height": 12, "note": "Shows local encrypted Memory facts were injected into the payload.", "rows": ["................", "......####......", ".....##ss##.....", "......####......", "..###..##..###..", ".##s########s##.", "..###..##..###..", ".......##.......", ".....######.....", "....##ssss##....", ".....######.....", "................"]}, {"id": "stampRiggingFired", "name": "RIGGING FIRED", "category": "stamp", "width": 16, "height": 12, "note": "Indicates which Rigging routing rule selected this model.", "rows": ["................", "..........##....", ".........####...", "..####..##..##..", ".##..####.......", ".##..####.......", "..####..++......", ".........++++...", "..........++....", "................", "................", "................"]}, {"id": "stampDemoFree", "name": "DEMO $0", "category": "stamp", "width": 16, "height": 12, "note": "Zero-cost practice call badge for Demo Mode receipts.", "rows": ["................", "..++++++++++++..", ".+ssssssssssss+.", "+ss++ssss++++ss+", "+s++++ss++ss++s+", "+ss++sss++ss++s+", "+s++++ss++ss++s+", "+ss++ssss++++ss+", ".+ssssssssssss+.", "..++++++++++++..", "................", "................"]}, {"id": "stampBudgetCapped", "name": "BUDGET CAPPED", "category": "stamp", "width": 16, "height": 12, "note": "Red circuit-breaker stamp when a task hits its spend limit.", "rows": ["................", "....!!!!!!!!....", "..!!wwwwwwww!!..", ".!!wwww!!wwww!!.", ".!!wwww!!wwww!!.", ".!!wwww!!wwww!!.", ".!!wwwwwwwwww!!.", ".!!wwww!!wwww!!.", "..!!wwwwwwww!!..", "....!!!!!!!!....", "................", "................"]}, {"id": "overlayGit", "name": "Git Repo Badge", "category": "overlay", "width": 12, "height": 12, "note": "Snap onto bottom-right of a desktop folder to mark a Git project.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@w##wwww##w@", "@w##wwww##w@", "@ww##ww##ww@", "@ww######ww@", "@wwww##wwww@", "@wwww##wwww@", "@www####www@", "@www####www@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "overlayMcp", "name": "MCP Shared Badge", "category": "overlay", "width": 12, "height": 12, "note": "Marks folders whose Memory facts are served over MCP.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@ww++ww++ww@", "@ww++ww++ww@", "@w++++++++w@", "@ww++ww++ww@", "@ww++ww++ww@", "@w++++++++w@", "@ww++ww++ww@", "@ww++ww++ww@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "overlayPinned", "name": "Pinned Folder", "category": "overlay", "width": 12, "height": 12, "note": "Pinned project folder on the Home desktop.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@www####www@", "@ww######ww@", "@www####www@", "@ww######ww@", "@wwww##wwww@", "@wwww##wwww@", "@wwww##wwww@", "@wwww##wwww@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "overlayRoute", "name": "Has Route", "category": "overlay", "width": 12, "height": 12, "note": "Folder contains repeatable saved Routes.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@w###wwwwww@", "@w###wwwwww@", "@ww##ww##ww@", "@ww######ww@", "@wwwwww##ww@", "@wwwwww##ww@", "@wwwwww+++w@", "@wwwwww+++w@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "overlayLocked", "name": "Encrypted Vault", "category": "overlay", "width": 12, "height": 12, "note": "Encrypted local folder / keychain-protected context.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@www++++www@", "@ww+wwww+ww@", "@ww+wwww+ww@", "@w++++++++w@", "@w+++ww+++w@", "@w+++ww+++w@", "@w++++++++w@", "@w++++++++w@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "overlayArchived", "name": "Archived Folder", "category": "overlay", "width": 12, "height": 12, "note": "Read-only archived project folder.", "rows": [".@@@@@@@@@@.", "@wwwwwwwwww@", "@w--------w@", "@w--------w@", "@ww------ww@", "@ww--@@--ww@", "@ww------ww@", "@ww------ww@", "@ww------ww@", "@ww------ww@", "@wwwwwwwwww@", ".@@@@@@@@@@."]}, {"id": "wallDotGrid", "name": "Blueprint Dot Grid", "category": "wallpaper", "width": 32, "height": 32, "note": "Grapple's default Home desktop dot-matrix tile.", "rows": ["-...............-...............", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "-...............-...............", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................"]}, {"id": "wallTopo", "name": "Climbing Topo Contours", "category": "wallpaper", "width": 32, "height": 32, "note": "Subtle repeating topographic elevation lines inspired by climbing topos.", "rows": ["................................", "................................", "......====......................", "....==....==....................", "...=........=...................", "..=....==....=..................", "..=...=..=...=..................", "..=...=..=...=..................", "..=....==....=..................", "...=........=...................", "....==....==....................", "......====......................", "................................", "................................", "................................", "................................", "................................", "......................====......", "....................==....==....", "...................=........=...", "..................=....==....=..", "..................=...=..=...=..", "..................=...=..=...=..", "..................=....==....=..", "...................=........=...", "....................==....==....", "......................====......", "................................", "................................", "................................", "................................", "................................"]}, {"id": "wallCrosshair", "name": "Drafting Crosshairs", "category": "wallpaper", "width": 32, "height": 32, "note": "Blueprint registration marks tiled across the Home canvas.", "rows": [".......=........................", ".......=........................", ".....=====......................", ".......=........................", ".......=........................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", ".......................=........", ".......................=........", ".....................=====......", ".......................=........", ".......................=........", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................", "................................"]}, {"id": "wallRopeWeave", "name": "Subtle Rope Weave", "category": "wallpaper", "width": 32, "height": 32, "note": "Faint diagonal climbing-rope stitch pattern.", "rows": ["==......==......==......==......", ".==......==......==......==.....", "................................", "................................", "....==......==......==......==..", ".....==......==......==......==.", "................................", "................................", "==......==......==......==......", ".==......==......==......==.....", "................................", "................................", "....==......==......==......==..", ".....==......==......==......==.", "................................", "................................", "==......==......==......==......", ".==......==......==......==.....", "................................", "................................", "....==......==......==......==..", ".....==......==......==......==.", "................................", "................................", "==......==......==......==......", ".==......==......==......==.....", "................................", "................................", "....==......==......==......==..", ".....==......==......==......==.", "................................", "................................"]}, {"id": "sceneKeychain", "name": "OS Keychain \u2014 Never in a File", "category": "empty", "width": 56, "height": 36, "note": "API key locks into the OS keychain vault while a plain .env file is crossed out.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", "........................++++++++........................", "......................++........++......................", "......................++........++......................", "......................++........++......................", ".......####.........++++++++++++++++............@@@@@@..", "......##..##........+ssssssssssssss+...........@wwwwww@.", ".....##....#########s++++++ss++++++s...........@w!--!w@.", ".....##....#########s++ss++ss++ss++s...........@ww!!ww@.", "......##..##....##@#+s+++++ss+++++s+...........@w!--!w@.", ".......####.....##@#+ssssssssssssss+...........@wwwwww@.", "................##..++++++++++++++++............@@@@@@..", "........................................................", "......................++++++++++++......................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "sceneOllamaClick", "name": "One-Click Ollama ($0 Local)", "category": "empty", "width": 56, "height": 36, "note": "Connect local Ollama models with zero API keys and $0 cost.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", ".......................++++++++++++++++++...............", "......................+ssssssssssssssssss+..............", "......................+sss++ss++sssssssss+..............", "......................+sss++ss++sssssssss+..............", "......................+sss++++++sssssssss+..............", "......................+sss+w++w+sssssssss+..............", "........###...........+sss++++++sssssssss+..............", ".......##.##########..+ssss++++ssssssssss+..............", ".......##.###########.+ssss++++++++++ssss+..............", "........###.........##+ssss+++++++++++sss+..............", ".....................#+ssss++++++++++ssss+..............", "...............##....#+ssss++ssssss++ssss+..............", "...............####..#+ssss++ssssss++ssss+..............", "................##...#+ssssssssssssssssss+..............", ".................##.##.++++++++++++++++++...............", "..................###...................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "sceneGitGuard", "name": "Git Guard \u2014 Uncommitted Changes", "category": "empty", "width": 56, "height": 36, "note": "v2 Coding agent pauses cleanly before editing a dirty Git working tree.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", "...........####......................!!!!!!!!...........", "...........#ww#....................!!wwwwwwww!!.........", "...........####...................!!wwww!!wwww!!........", "............##....................!!wwww!!wwww!!........", "............##.....####...........!!wwww!!wwww!!........", "............##.....#ww#...........!!wwwwwwwwww!!........", "............##.....####...........!!wwww!!wwww!!........", "............##....##...............!!wwwwwwww!!.........", "............#######..................!!!!!!!!...........", "............##..........................................", "............##..........................................", "...........####..........##..##..##.....................", "...........#ww#..........##..##..##.....................", "...........####.........................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}, {"id": "sceneGitUndo", "name": "Git Undo \u2014 Reel Back Run", "category": "empty", "width": 56, "height": 36, "note": "Reels a coding-agent run cleanly back to a verified green Git checkpoint.", "rows": ["========================================================", "........................................................", "........................................................", "........................................................", "........................................................", ".....................##########.........................", "...................##############.......................", "..................###..........###......................", ".................###............###.....................", "..........++++..#####............###....................", ".........++++++..###..............###...................", ".........++ww++...#.....................................", ".........++ww++.........................................", ".........++++++..##..##..##..##..##..##..----...........", "..........++++...##..##..##..##..##..##..----...........", ".........................................----...........", ".........................................----...........", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "....------------------------------------------------....", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "........................................................", "========================================================"]}];
+const BY_ID = Object.fromEntries(ASSETS.map(a => [a.id, a]));
+const SVG_NS = "http://www.w3.org/2000/svg";
+const CH = {
+  h:"var(--px-accent-hi)", "#":"var(--px-accent)", d:"var(--px-accent-lo)", s:"var(--px-accent-soft)",
+  w:"var(--px-surface)", "@":"var(--px-fg)", "~":"var(--px-mute)", "-":"var(--px-line2)",
+  "=":"var(--px-line)", "+":"var(--px-ok)", "!":"var(--px-warn)"
+};
+let paused = false;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const isPaused = () => paused || reduce.matches;
+
+function toRects(rows) {
+  const out = [];
+  for (let y = 0; y < rows.length; y++) {
+    const row = rows[y]; let x = 0;
+    while (x < row.length) {
+      const c = row[x];
+      if (!CH[c]) { x++; continue; }
+      let w = 1; while (x + w < row.length && row[x + w] === c) w++;
+      out.push([x, y, w, 1, CH[c]]); x += w;
+    }
+  }
+  return out;
+}
+function makeSvg(a, scale = 2, pal) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "px-svg");
+  if (pal) svg.setAttribute("data-palette", pal);
+  svg.setAttribute("width", a.width * scale); svg.setAttribute("height", a.height * scale);
+  svg.setAttribute("viewBox", `0 0 ${a.width} ${a.height}`);
+  svg.setAttribute("shape-rendering", "crispEdges"); svg.setAttribute("aria-hidden", "true");
+  for (const [x,y,w,h,f] of toRects(a.rows)) {
+    const r = document.createElementNS(SVG_NS, "rect");
+    r.setAttribute("x",x); r.setAttribute("y",y); r.setAttribute("width",w); r.setAttribute("height",h); r.setAttribute("fill",f);
+    svg.appendChild(r);
+  }
+  return svg;
+}
+function toSvgStr(a, scale = 2) {
+  const rects = toRects(a.rows).map(([x,y,w,h,f]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${a.width*scale}" height="${a.height*scale}" viewBox="0 0 ${a.width} ${a.height}" shape-rendering="crispEdges">${rects}</svg>`;
+}
+const toastEl = document.getElementById("toast"); let tt = 0;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("show"), 1400); }
+function copyBtn(a, sc) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "copy-btn"; b.textContent = "Copy SVG";
+  b.onclick = () => { navigator.clipboard?.writeText(toSvgStr(a, sc)); toast(`Copied ${a.id}`); };
+  return b;
+}
+
+// Live Desktop Mat + Receipt Demo
+const mat = document.getElementById("desktop-mat-demo");
+[
+  ["deskChatFile", "Launch plan", "2026-12-02", null],
+  ["deskFolderClosed", "Ember & Oak", "3 chats", null],
+  ["deskFolderOpen", "Research", "5 chats", "emerald"],
+  ["deskFolderAbout", "Routes", "about.md", "amber"],
+  ["deskRouteFile", "Friday email", "Route", "violet"],
+].forEach(([id, title, sub, pal]) => {
+  const d = document.createElement("div"); d.className = "desk-item";
+  d.append(makeSvg(BY_ID[id], 2, pal));
+  d.innerHTML += `<span>${title}</span><small>${sub}</small>`;
+  mat.appendChild(d);
+});
+document.getElementById("rec-head").append(makeSvg(BY_ID.hookHorizontal, 1), document.createTextNode("Grapple"));
+document.getElementById("rec-kg").prepend(makeSvg(BY_ID.decorKeyGuardPill, 1));
+
+// Grids
+function fillGrid(elId, list, scale, bgClass = "") {
+  const el = document.getElementById(elId); el.innerHTML = "";
+  list.forEach(a => {
+    const card = document.createElement("div"); card.className = "card";
+    const st = document.createElement("div"); st.className = "stage " + bgClass;
+    st.appendChild(makeSvg(a, scale));
+    const mr = document.createElement("div"); mr.className = "meta-row";
+    mr.innerHTML = `<span class="tag">${a.width}×${a.height}</span>`;
+    mr.appendChild(copyBtn(a, scale));
+    const h = document.createElement("h3"); h.textContent = a.name;
+    const p = document.createElement("p"); p.className = "note"; p.textContent = a.note;
+    card.append(st, mr, h, p); el.appendChild(card);
+  });
+}
+fillGrid("desktop-grid", ASSETS.filter(a => a.category === "desktop"), 2, "px-desktop-grid");
+fillGrid("icon-grid", ASSETS.filter(a => a.category === "icon"), 2);
+fillGrid("empty-grid", ASSETS.filter(a => a.category === "empty"), 3, "px-desktop-grid");
+fillGrid("decor-grid", ASSETS.filter(a => a.category === "brand" || a.category === "decoration"), 2);
+
+// Splash screens
+const HZ = []; BY_ID.hookHorizontal.rows.forEach((r,y) => { for (let x=0;x<r.length;x++) if (r[x]==="#") HZ.push([x,y]); });
+const clr = s => { while(s.firstChild) s.removeChild(s.firstChild); };
+const rc = (s,x,y,w,h,f="var(--px-accent)") => { const r=document.createElementNS(SVG_NS,"rect"); r.setAttribute("x",x); r.setAttribute("y",y); r.setAttribute("width",w); r.setAttribute("height",h); r.setAttribute("fill",f); s.appendChild(r); };
+const pts = (s,l,dx,dy,f="var(--px-accent)") => l.forEach(([x,y]) => rc(s,x+dx,y+dy,1,1,f));
+function sagRope(s,x0,x1,y0,dy,sag) { const sp=x1-x0; for(let x=x0;x<x1;x++) { if((x-x0)%4>=2) continue; const t=sp?(x-x0)/sp:0; rc(s,x,Math.round(y0+dy*t+sag*4*t*(1-t)),1,2); } }
+
+const splashDefs = [
+  { id:"throw", title:"Startup: Throwing the Line", status:"Loading workspace & keychain…", w:112 },
+  { id:"providers", title:"Onboarding: Four Providers", status:"Claude · Gemini · DeepSeek · Ollama", w:112 },
+  { id:"demo", title:"Demo Mode ($0 Practice)", status:"Sample chat ready · $0.00", w:96 },
+  { id:"update", title:"Signed Auto-Update", status:"Verifying notarized build…", w:96 }
+];
+const splashFills = [], splashDrawers = [];
+const sg = document.getElementById("splash-grid");
+splashDefs.forEach(def => {
+  const sh = document.createElement("div"); sh.className = "px-splash-shell";
+  sh.innerHTML = `<div class="px-splash-meta"><span style="color:var(--px-fg);font-weight:600">GRAPPLE</span><span>${def.title}</span></div>`;
+  const st = document.createElement("div"); st.className = "px-splash-stage px-desktop-grid";
+  const svg = document.createElementNS(SVG_NS,"svg"); svg.setAttribute("class","px-svg px-block");
+  svg.setAttribute("width",def.w*3); svg.setAttribute("height",120); svg.setAttribute("viewBox",`0 0 ${def.w} 40`); svg.setAttribute("shape-rendering","crispEdges");
+  st.appendChild(svg);
+  const pr = document.createElement("div"); pr.className = "px-progress";
+  const fl = document.createElement("div"); fl.className = "px-progress-fill"; fl.style.width = "65%"; pr.appendChild(fl);
+  const ft = document.createElement("div"); ft.className = "px-splash-meta";
+  const pc = document.createElement("span"); pc.textContent = "65%";
+  ft.innerHTML = `<span>${def.status}</span>`; ft.appendChild(pc);
+  splashFills.push([fl, pc]); splashDrawers.push([def.id, svg]);
+  sh.append(st, pr, ft); sg.appendChild(sh);
+});
+
+function drawSplash(id, svg, rawF) {
+  clr(svg);
+  if (id === "throw") {
+    const f = rawF % 42;
+    rc(svg,6,13,6,2,"var(--px-accent-hi)"); rc(svg,6,15,14,11,"var(--px-accent)"); rc(svg,6,15,14,2,"var(--px-accent-hi)"); rc(svg,6,26,14,1,"var(--px-accent-lo)");
+    const seq = [[22,0,2,0,0],[22,0,2,0,0],[21,0,2,0,0],[20,0,2,0,0],[28,-3,5,0,0],[40,-5,5,0,0],[54,-6,4,0,0],[66,-5,4,0,0],[74,-3,3,0,0],[80,-1,1,0,0],[82,0,0,0,0],[82,0,0,1,1],[82,0,0,1,2],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[81,0,0,1,0],[82,0,0,1,0],[81,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[82,0,0,1,0],[76,0,2,0,0],[64,0,3,0,0],[50,0,3,0,0],[38,0,2,0,0],[28,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0],[22,0,2,0,0]];
+    const [hx,hy,sag,lit,sp] = seq[f];
+    rc(svg,98,9,8,22,lit?"var(--px-accent-soft)":"var(--px-panel)"); rc(svg,98,9,8,2,lit?"var(--px-accent)":"var(--px-line2)"); rc(svg,98,9,2,22,lit?"var(--px-accent)":"var(--px-line2)");
+    rc(svg,101,14,4,2,lit?"var(--px-accent)":"var(--px-line2)"); rc(svg,101,19,4,2,lit?"var(--px-ok)":"var(--px-line2)");
+    sagRope(svg,20,hx,19,hy,sag); pts(svg,HZ,hx,14+hy);
+    if(sp===1){rc(svg,96,12,1,1);rc(svg,96,27,1,1);} if(sp===2){rc(svg,94,9,1,1);rc(svg,107,19,1,1);rc(svg,94,30,1,1);}
+  } else if (id === "providers") {
+    const f = rawF % 40;
+    rc(svg,6,12,14,16,"var(--px-fg)"); rc(svg,8,14,10,12,"var(--px-accent-soft)"); rc(svg,11,18,4,4,"var(--px-accent)");
+    [[3,0,"var(--px-accent)"],[12,6,"var(--px-accent)"],[21,12,"var(--px-accent)"],[30,18,"var(--px-ok)"]].forEach(([y,st,col]) => {
+      const p = Math.max(0,Math.min(1,(f-st)/6)), lit = f>=st+6 && f<36, xE = Math.round(22+p*64);
+      for(let x=22;x<xE;x+=4) rc(svg,x,Math.round(19+(y+3-19)*((x-22)/64)),2,2,lit?col:"var(--px-accent)");
+      rc(svg,86,y,18,6,lit?col:"var(--px-line2)"); rc(svg,88,y+2,14,2,lit?"var(--px-panel)":"var(--px-bg)");
+    });
+  } else if (id === "demo") {
+    const f = rawF % 28, bob = Math.floor(f/7)%2;
+    rc(svg,8,12,18,16,"var(--px-ok)"); rc(svg,10,14,14,12,"var(--px-panel)"); rc(svg,13,17,8,6,"var(--px-ok)"); rc(svg,15,19,4,2,"var(--px-panel)");
+    for(let x=28;x<50;x+=4) rc(svg,x,19,2,2,"var(--px-accent)"); pts(svg,HZ,48,13+bob);
+    rc(svg,68,9,20,22,"var(--px-fg)"); rc(svg,70,11,16,18,"var(--px-surface)"); rc(svg,72,14,12,2,"var(--px-accent)"); rc(svg,72,18,10,2,"var(--px-line2)"); rc(svg,72,22,8,2,"var(--px-ok)");
+  } else {
+    const f = rawF % 24;
+    rc(svg,8,12,18,14,"var(--px-fg)"); rc(svg,10,14,14,10,"var(--px-accent-soft)"); rc(svg,14,26,6,3,"var(--px-fg)"); rc(svg,11,29,12,2,"var(--px-fg)");
+    rc(svg,70,11,18,18,"var(--px-ok)"); rc(svg,72,13,14,14,"var(--px-panel)");
+    rc(svg,75,19,2,3,"var(--px-ok)"); rc(svg,77,21,2,2,"var(--px-ok)"); rc(svg,79,17,2,4,"var(--px-ok)"); rc(svg,81,15,2,2,"var(--px-ok)");
+    const sh = f%4; for(let x=28;x<68;x++) if(((x-sh)%4+4)%4<2) rc(svg,x,19,1,2,"var(--px-line2)");
+    const px = 28+((f*3)%36); rc(svg,px,17,4,6,"var(--px-accent)"); rc(svg,px+1,19,2,2,"var(--px-panel)");
+  }
+}
+
+let frame = 0, lastT = 0;
+(function loop(t) {
+  if (t - lastT >= 1000/12) { lastT = t; const f = isPaused()?14:frame; splashDrawers.forEach(([id,s]) => drawSplash(id,s,f)); if(!isPaused()) frame++; }
+  requestAnimationFrame(loop);
+})(0);
+
+
+// ---- 0. FUN STARTUP LOGO ASSEMBLY ----
+const GLYPHS = {"G": ["..######..", ".########.", "##......##", "##........", "##........", "##........", "##...#####", "##...#####", "##......##", "##......##", "##......##", "##......##", ".########.", "..######..", "..........", "..........", ".........."], "r": ["........", "........", "........", "........", "##.####.", "#######.", "###...##", "##......", "##......", "##......", "##......", "##......", "##......", "##......", "........", "........", "........"], "a": [".........", ".........", ".........", ".........", ".######..", "########.", "......##.", ".#######.", "########.", "##....##.", "##....##.", "##...###.", "########.", ".#####.##", ".........", ".........", "........."], "p": [".........", ".........", ".........", ".........", "#######..", "########.", "##....##.", "##....##.", "##....##.", "##....##.", "##....##.", "##....##.", "########.", "#######..", "##.......", "##.......", "##......."], "l": ["##...", "##...", "##...", "##...", "##...", "##...", "##...", "##...", "##...", "##...", "##...", "##...", "####.", ".###.", ".....", ".....", "....."], "e": [".........", ".........", ".........", ".........", "..#####..", ".#######.", "##.....##", "##.....##", "#########", "#########", "##.......", "##.....##", ".#######.", "..#####..", ".........", ".........", "........."]};
+const HZ_DOWN = HZ.map(([x,y]) => [15 - y, x]);
+const HZ_UP = HZ.map(([x,y]) => [y, 15 - x]);
+const logoSvg = document.getElementById("logo-assemble-svg");
+const logoPhase = document.getElementById("logo-phase");
+const HOOK_COLS = ["var(--px-hook-1)","var(--px-hook-2)","var(--px-hook-3)","var(--px-hook-4)","var(--px-hook-5)","var(--px-hook-6)","var(--px-hook-7)"];
+const LETTERS = (() => {
+  let cx = 36;
+  return ["G","r","a","p","p","l","e"].map((ch, idx) => {
+    const rows = GLYPHS[ch], w = rows[0].length, ptsList = [];
+    rows.forEach((r,y) => { for (let x=0;x<r.length;x++) if (r[x]==="#") ptsList.push([x,y]); });
+    const o = { ch, x: cx, w, pts: ptsList, color: HOOK_COLS[idx], fromTop: idx % 2 === 1, start: idx * 5 };
+    cx += w + (ch === "l" ? 2 : 3);
+    return o;
+  });
+})();
+let logoF = 0, logoLoop = true, logoLast = 0;
+function drawLogoAssemble(f) {
+  clr(logoSvg);
+  const BASE_Y = 20, LOCK_START = 54, H = 56;
+  for (let x = 34; x < 118; x += 8) rc(logoSvg, x, BASE_Y + 15, 2, 1, "var(--px-line)");
+  const lockF = f - LOCK_START;
+  const wordJolt = (lockF === 9 || lockF === 10 || lockF === 15) ? 1 : 0;
+
+  for (const L of LETTERS) {
+    const t = f - L.start;
+    if (t < 0) continue;
+    const offY = L.fromTop ? -22 : 58;
+    let ly = offY, drawHook = false, hookY = 0, spark = 0;
+    if (t <= 5) {
+      const p = t / 5; drawHook = true;
+      hookY = L.fromTop ? Math.round(58 + (offY + 12 - 58) * p) : Math.round(-16 + (offY - 12 + 16) * p);
+    } else if (t <= 13) {
+      const p = (t - 5) / 8, ease = 1 - Math.pow(1 - p, 2);
+      ly = Math.round(offY + (BASE_Y - offY) * ease) + (t === 12 ? (L.fromTop ? 1 : -1) : 0);
+      drawHook = true; hookY = L.fromTop ? ly + 10 : ly - 10;
+      if (t === 13) spark = 1;
+    } else if (t <= 22) {
+      ly = BASE_Y; if (t === 14) spark = 2;
+      const p = (t - 14) / 8; drawHook = true;
+      const sH = L.fromTop ? BASE_Y + 10 : BASE_Y - 10, eH = L.fromTop ? 60 : -18;
+      hookY = Math.round(sH + (eH - sH) * p);
+    } else { ly = BASE_Y; }
+
+    if (drawHook) {
+      const rx = L.x + Math.floor(L.w / 2);
+      if (L.fromTop) {
+        for (let y = hookY + 14; y < H; y += 4) rc(logoSvg, rx, y, 2, 2, L.color);
+        pts(logoSvg, HZ_UP, rx - 7, hookY, L.color);
+      } else {
+        for (let y = 0; y < hookY + 2; y += 4) rc(logoSvg, rx, y, 2, 2, L.color);
+        pts(logoSvg, HZ_DOWN, rx - 8, hookY, L.color);
+      }
+    }
+    pts(logoSvg, L.pts, L.x + wordJolt, ly, "var(--px-fg)");
+    if (spark === 1) { rc(logoSvg, L.x - 2, BASE_Y + 2, 1, 1, L.color); rc(logoSvg, L.x + L.w + 1, BASE_Y + 2, 1, 1, L.color); }
+    if (spark === 2) { rc(logoSvg, L.x - 3, BASE_Y, 1, 1, L.color); rc(logoSvg, L.x + L.w + 2, BASE_Y, 1, 1, L.color); rc(logoSvg, L.x + Math.floor(L.w/2), BASE_Y - 3, 1, 1, L.color); }
+  }
+
+  if (lockF >= 0) {
+    const seq = [[4,0,1,0],[3,0,1,0],[2,0,1,0],[7,-2,3,0],[12,-3,3,0],[16,-2,2,0],[19,-1,1,0],[20,0,0,0],[20,0,0,1],[20,0,0,2],[20,0,0,0],[20,0,0,0],[19,0,0,0],[20,0,0,0],[19,0,0,0],[20,0,0,0],[16,0,1,0],[13,0,1,0],[12,0,0,0]];
+    const [hx,hy,sag,sp] = seq[Math.min(lockF, seq.length - 1)];
+    if (lockF < seq.length - 1) sagRope(logoSvg, 0, hx, BASE_Y + 5, hy, sag);
+    pts(logoSvg, HZ, hx, BASE_Y + hy, "var(--px-accent)");
+    if (sp === 1) { rc(logoSvg, 35, BASE_Y + 2, 1, 1); rc(logoSvg, 35, BASE_Y + 11, 1, 1); }
+    if (sp === 2) { rc(logoSvg, 34, BASE_Y, 1, 1); rc(logoSvg, 34, BASE_Y + 13, 1, 1); }
+  }
+  if (logoPhase) {
+    logoPhase.textContent = f < 54 ? "grappling letters into place…" : f < 73 ? "brand hook locking wordmark…" : "ready · Grapple";
+  }
+}
+document.getElementById("logo-replay").onclick = () => { logoF = 0; };
+const loopBtn = document.getElementById("logo-loop");
+loopBtn.onclick = () => { logoLoop = !logoLoop; loopBtn.setAttribute("aria-pressed", logoLoop); loopBtn.textContent = logoLoop ? "Loop: On" : "Loop: Off"; };
+(function logoTick(t) {
+  if (t - logoLast >= 1000 / 15) {
+    logoLast = t;
+    drawLogoAssemble(isPaused() ? 91 : logoF);
+    if (!isPaused()) {
+      if (logoF < 91) logoF++;
+      else if (logoLoop) logoF = 0;
+    }
+  }
+  requestAnimationFrame(logoTick);
+})(0);
+
+const root = document.documentElement;
+document.querySelectorAll(".swatch").forEach(b => b.onclick = () => {
+  root.style.removeProperty("--px-accent"); root.setAttribute("data-palette", b.dataset.pal);
+  document.querySelectorAll(".swatch").forEach(x => x.setAttribute("aria-pressed", x===b));
+});
+document.getElementById("custom-color").oninput = e => {
+  root.style.setProperty("--px-accent", e.target.value);
+  document.querySelectorAll(".swatch").forEach(x => x.setAttribute("aria-pressed", "false"));
+};
+document.getElementById("icon-scale").onchange = e => fillGrid("icon-grid", ASSETS.filter(a => a.category === "icon"), +e.target.value);
+document.getElementById("splash-pct").oninput = e => splashFills.forEach(([fl,pc]) => { fl.style.width = e.target.value+"%"; pc.textContent = e.target.value+"%"; });
+const mb = document.getElementById("motion-btn");
+mb.onclick = () => { paused = !paused; mb.setAttribute("aria-pressed", paused); mb.textContent = paused ? "Resume motion" : "Pause motion"; };
+const tb = document.getElementById("theme-btn");
+const isDark = () => { const a = root.getAttribute("data-theme"); return a ? a === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const syncT = () => tb.textContent = isDark() ? "Switch to light" : "Switch to dark";
+tb.onclick = () => {
+  root.setAttribute("data-theme", isDark() ? "light" : "dark");
+  syncT();
+  setTimeout(() => applyWall(activeWall), 10);
+};
+syncT();
+
+// ---- 6. PROVIDERS & STAMPS ----
+const liveChips = document.getElementById("live-chips");
+[
+  ["providerClaude","Claude Haiku 5.5"], ["providerGemini","Gemini 2.5"],
+  ["providerDeepSeek","DeepSeek V3"], ["providerOllama","Ollama · llama3 ($0)"], ["providerDemo","Demo Mode · $0"]
+].forEach(([id, lbl]) => {
+  const c = document.createElement("span"); c.className = "px-chip is-lit"; c.style.gap = "6px";
+  c.append(makeSvg(BY_ID[id], 1), document.createTextNode(lbl));
+  liveChips.appendChild(c);
+});
+const liveStamps = document.getElementById("live-stamps");
+[
+  ["stampCacheHit","CACHE HIT","is-ok"], ["stampKeyRedacted","KEY REDACTED","is-ok"],
+  ["stampMemoryUsed","MEMORY USED",""], ["stampRiggingFired","RIGGING FIRED",""],
+  ["stampDemoFree","DEMO $0","is-ok"], ["stampBudgetCapped","BUDGET CAPPED","is-warn"]
+].forEach(([id, lbl, cls]) => {
+  const s = document.createElement("span"); s.className = "px-stamp " + cls;
+  s.append(makeSvg(BY_ID[id], 1), document.createTextNode(lbl));
+  liveStamps.appendChild(s);
+});
+fillGrid("provider-grid", ASSETS.filter(a => a.category === "provider" || a.category === "stamp"), 2);
+
+// ---- 7. WORKSPACE MICRO-ANIMATIONS ----
+const microGrid = document.getElementById("micro-grid");
+const microDefs = [
+  ["key-guard", 48, 16, "Key Guard Flash", "API key enters shield, sparks green, exits masked."],
+  ["highlight-ask", 48, 16, "Highlight to Ask", "Mini hook flicks off selected text to cheap-model popover."],
+  ["branch-promote", 32, 24, "Branch Promote", "Side thread snaps onto the main blue reply bar."],
+  ["lookout-blink", 24, 16, "Lookout Blink", "Quiet watcher blinks when it spots a repeatable Route."],
+];
+const microSvgs = [];
+microDefs.forEach(([k, w, h, title, note]) => {
+  const card = document.createElement("div"); card.className = "card";
+  const st = document.createElement("div"); st.className = "stage";
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "px-svg"); svg.setAttribute("width", w * 2); svg.setAttribute("height", h * 2);
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.setAttribute("shape-rendering", "crispEdges");
+  st.appendChild(svg);
+  card.innerHTML = ""; card.append(st);
+  const h3 = document.createElement("h3"); h3.textContent = title;
+  const p = document.createElement("p"); p.className = "note"; p.textContent = note;
+  card.append(h3, p); microGrid.appendChild(card);
+  microSvgs.push([k, svg]);
+});
+let microF = 0, microLast = 0;
+(function microTick(t) {
+  if (t - microLast >= 1000 / 12) {
+    microLast = t;
+    const raw = isPaused() ? 12 : microF;
+    microSvgs.forEach(([kind, svg]) => {
+      clr(svg);
+      if (kind === "key-guard") {
+        const k = raw % 28, flash = k >= 10 && k <= 13;
+        rc(svg,19,2,10,11,flash?"var(--px-ok)":"var(--px-line2)"); rc(svg,21,4,6,7,"var(--px-panel)"); rc(svg,23,6,2,3,"var(--px-ok)");
+        if (k < 12) { const kx = Math.min(18, 2 + k * 2); rc(svg,kx,6,4,4); rc(svg,kx+4,7,5,2); rc(svg,kx+7,9,1,2); }
+        if (k >= 11) { const dx = Math.min(40, 30 + (k - 11) * 2); for (let i=0;i<4;i++) rc(svg,Math.min(44,dx+i*3-8),7,2,2,"var(--px-ok)"); }
+        if (flash) { rc(svg,23,0,2,1,"var(--px-ok)"); rc(svg,23,14,2,1,"var(--px-ok)"); }
+      } else if (kind === "highlight-ask") {
+        const k = raw % 28;
+        rc(svg,2,4,18,8,"var(--px-accent-soft)"); rc(svg,4,7,14,2,"var(--px-fg)");
+        const reach = k < 10 ? k * 2 : k < 20 ? 18 : Math.max(0, 18 - (k - 20) * 3);
+        for (let x=20; x<20+reach; x+=3) rc(svg,x,7,2,2);
+        const lit = k >= 9 && k <= 20;
+        rc(svg,38,3,8,10,lit?"var(--px-accent)":"var(--px-line2)"); rc(svg,40,5,4,6,"var(--px-panel)");
+        rc(svg,41,6,2,2,lit?"var(--px-accent)":"var(--px-mute)"); rc(svg,41,9,2,1,lit?"var(--px-accent)":"var(--px-mute)");
+      } else if (kind === "branch-promote") {
+        const k = raw % 28; rc(svg,6,2,3,20);
+        const rx = Math.round(k < 10 ? 22 - k * 1.5 : k < 20 ? 7 : 22), merged = k >= 10 && k < 20;
+        if (!merged) for (let x=9; x<rx; x+=3) rc(svg,x,11,2,2,"var(--px-line2)");
+        rc(svg,rx,9,5,6,merged?"var(--px-ok)":"var(--px-accent)"); rc(svg,rx+1,11,3,2,"var(--px-panel)");
+        if (k===10||k===11) { rc(svg,4,7,1,1,"var(--px-ok)"); rc(svg,12,16,1,1,"var(--px-ok)"); }
+      } else {
+        const k = raw % 30, blink = k===14||k===15;
+        rc(svg,4,4,16,8,"var(--px-fg)"); rc(svg,6,6,12,4,"var(--px-surface)");
+        if (!blink) { const px = k<10?10:k<22?12:10; rc(svg,px,6,4,4); rc(svg,px+1,7,2,2,"var(--px-fg)"); }
+        else rc(svg,6,7,12,2,"var(--px-fg)");
+        if (k>=17 && k<=23) rc(svg,21,2,2,2,"var(--px-ok)");
+      }
+    });
+    if (!isPaused()) microF++;
+  }
+  requestAnimationFrame(microTick);
+})(0);
+
+// ---- 8. FOLDER OVERLAYS & LIVE WALLPAPER SWITCHER ----
+const wallStage = document.getElementById("wall-stage");
+[
+  ["overlayGit","grapple-app",null], ["overlayMcp","Memory MCP","emerald"],
+  ["overlayPinned","Pinned",null], ["overlayRoute","Routes","violet"],
+  ["overlayLocked","Secrets","amber"], ["overlayArchived","Archive 2025","ink"]
+].forEach(([ovId, lbl, pal]) => {
+  const wrap = document.createElement("div"); wrap.className = "desk-item";
+  const st = document.createElement("div"); st.className = "px-folder-stack";
+  st.append(makeSvg(BY_ID.deskFolderClosed, 2, pal));
+  const ov = makeSvg(BY_ID[ovId], 2); ov.classList.add("px-folder-overlay");
+  st.append(ov);
+  wrap.append(st);
+  wrap.innerHTML += `<span>${lbl}</span>`;
+  wallStage.appendChild(wrap);
+});
+
+function applyWall(wallId) {
+  const a = BY_ID[wallId];
+  const lineCol = getComputedStyle(document.documentElement).getPropertyValue("--px-line2").trim() || "#363E4B";
+  const rects = toRects(a.rows).map(([x,y,w,h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${lineCol}"/>`).join("");
+  const svgStr = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">${rects}</svg>`;
+  wallStage.style.backgroundColor = "var(--px-bg)";
+  wallStage.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svgStr)}")`;
+  wallStage.style.backgroundSize = "32px 32px";
+}
+let activeWall = "wallDotGrid";
+applyWall(activeWall);
+document.querySelectorAll(".wall-btn").forEach(b => b.onclick = () => {
+  activeWall = b.dataset.wall; applyWall(activeWall);
+  document.querySelectorAll(".wall-btn").forEach(x => x.setAttribute("aria-pressed", x===b));
+});
+fillGrid("overlay-grid", ASSETS.filter(a => a.category === "overlay"), 3);
+
+// ---- 9. ONBOARDING & SAFETY SCENES ----
+fillGrid("onboarding-grid", ASSETS.filter(a => ["sceneKeychain","sceneOllamaClick","sceneGitGuard","sceneGitUndo"].includes(a.id)), 3, "px-desktop-grid");
+
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+: OPENROUTER PROCESSING
+data: {"id":"gen-broken-tools","model":"anthropic/claude-sonnet-5.5","provider":"Anthropic","choices":[{"delta":{"tool_calls":[{"index":0,"id":"call_TEST_broken","type":"function","function":{"name":"create_file","arguments":"{\"path\":\"notes.md\",\"contents\":\"oops"}}]},"finish_reason":null}]}
+
+data: {"id":"gen-broken-tools","model":"anthropic/claude-sonnet-5.5","provider":"Anthropic","choices":[{"delta":{},"finish_reason":"tool_calls"}]}
+
+data: [DONE]

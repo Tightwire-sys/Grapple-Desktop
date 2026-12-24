@@ -1,0 +1,373 @@
+{
+  "data": [
+    {
+      "id": "~unbiased/pareto-latest",
+      "name": "Pareto Latest",
+      "pricing": {
+        "prompt": "-1",
+        "completion": "-1"
+      }
+    },
+    {
+      "id": "anthropic/claude-fable-5.2",
+      "name": "Anthropic: Claude Fable 5.2",
+      "pricing": {
+        "prompt": "0.000008",
+        "completion": "0.00004"
+      }
+    },
+    {
+      "id": "anthropic/claude-fable-5.2:batch",
+      "name": "Anthropic: Claude Fable 5.2 (batch)",
+      "pricing": {
+        "prompt": "0.000004",
+        "completion": "0.00002"
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-astra-pro",
+      "name": "OpenAI: GPT-6.2 Astra Pro",
+      "pricing": {
+        "prompt": "0.000008",
+        "completion": "0.00004"
+      }
+    },
+    {
+      "id": "openai/gpt-6.2-astra-pro:batch",
+      "name": "OpenAI: GPT-6.2 Astra Pro (batch)",
+      "pricing": {
+        "prompt": "0.000004",
+        "completion": "0.00002"
+      }
+    },
+    {
+      "id": "google/gemini-4-neon",
+      "name": "Google: Gemini 4 Neon",
+      "pricing": {
+        "prompt": "0.000003",
+        "completion": "0.000015"
+      }
+    },
+    {
+      "id": "google/gemini-4-neon:batch",
+      "name": "Google: Gemini 4 Neon (batch)",
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.0000075"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "pricing": {
+        "prompt": "0.00000002",
+        "completion": "0.0000002"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017:batch",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (batch)",
+      "pricing": {
+        "prompt": "0.000000035",
+        "completion": "0.000000149"
+      }
+    },
+    {
+      "id": "qwen/qwen4-max",
+      "name": "Qwen: Qwen4 Max",
+      "pricing": {
+        "prompt": "0.000001425",
+        "completion": "0.000004275"
+      }
+    },
+    {
+      "id": "qwen/qwen3.8-max-prime",
+      "name": "Qwen: Qwen3.8 Max Prime",
+      "pricing": {
+        "prompt": "0.000004",
+        "completion": "0.000012"
+      }
+    },
+    {
+      "id": "z-ai/glm-5.4",
+      "name": "Z.ai: GLM 5.4",
+      "pricing": {
+        "prompt": "0.0000014",
+        "completion": "0.0000044"
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3-flashx-legal",
+      "name": "Z.ai: GLM 5.3 FlashX Legal",
+      "pricing": {
+        "prompt": "0.00000037",
+        "completion": "0.00000125"
+      }
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "name": "Tencent: Hy4 flash",
+      "pricing": {
+        "prompt": "0.00000007",
+        "completion": "0.000000281"
+      }
+    },
+    {
+      "id": "tencent/hy4",
+      "name": "Tencent: Hy4",
+      "pricing": {
+        "prompt": "0.000000417",
+        "completion": "0.0000012505"
+      }
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "name": "MiniMax: MiniMax M3.1 Flash",
+      "pricing": {
+        "prompt": "0.000000075",
+        "completion": "0.0000003"
+      }
+    },
+    {
+      "id": "minimax/minimax-m3",
+      "name": "MiniMax: MiniMax M3",
+      "pricing": {
+        "prompt": "0.0000003",
+        "completion": "0.0000012"
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "MoonshotAI: Kimi K3.1 Pro",
+      "pricing": {
+        "prompt": "0.000000253",
+        "completion": "0.0000088"
+      }
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro:batch",
+      "name": "MoonshotAI: Kimi K3.1 Pro (batch)",
+      "pricing": {
+        "prompt": "0.000000372",
+        "completion": "0.000005583"
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl",
+      "name": "NVIDIA: Nemotron 3.5 Super VL",
+      "pricing": {
+        "prompt": "0.00000015",
+        "completion": "0.00000047"
+      }
+    },
+    {
+      "id": "nvidia/nemotron-3.5-super-vl:free",
+      "name": "NVIDIA: Nemotron 3.5 Super VL (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      }
+    },
+    {
+      "id": "meta-llama/llama-guard-4-12b",
+      "name": "Meta: Llama Guard 4 12B",
+      "pricing": {
+        "prompt": "0.00000018",
+        "completion": "0.00000018"
+      }
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Meta: Llama 4 Maverick",
+      "pricing": {
+        "prompt": "0.00000035",
+        "completion": "0.000001"
+      }
+    },
+    {
+      "id": "meta/muse-ember",
+      "name": "Meta: Muse Ember",
+      "pricing": {
+        "prompt": "0.0000001",
+        "completion": "0.0000005"
+      }
+    },
+    {
+      "id": "meta/muse-spark-open",
+      "name": "Meta: Muse Spark Open",
+      "pricing": {
+        "prompt": "0.00000125",
+        "completion": "0.00000425"
+      }
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-flash-mopd",
+      "name": "Xiaomi: MiMo-V2.6-Flash-MOPD",
+      "pricing": {
+        "prompt": "0.00000025",
+        "completion": "0.0000005"
+      }
+    },
+    {
+      "id": "xiaomi/mimo-v2.6-pro-ultraspeed",
+      "name": "Xiaomi: MiMo-V2.6-Pro-UltraSpeed",
+      "pricing": {
+        "prompt": "0.00000435",
+        "completion": "0.0000087"
+      }
+    },
+    {
+      "id": "mistralai/pixtral-large-2502",
+      "name": "Mistral: Pixtral Large 2502",
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.000006"
+      }
+    },
+    {
+      "id": "mistralai/mistral-large-4-0",
+      "name": "Mistral: Mistral Large 4",
+      "pricing": {
+        "prompt": "0.0000007",
+        "completion": "0.0000021"
+      }
+    },
+    {
+      "id": "stepfun/step-5",
+      "name": "StepFun: Step 5",
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.0000027"
+      }
+    },
+    {
+      "id": "stepfun/step-5-preview",
+      "name": "StepFun: Step 5 Preview",
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.0000027"
+      }
+    },
+    {
+      "id": "baidu/ernie-5.5-flash-preview:free",
+      "name": "Baidu: ERNIE-5.5-Flash-Preview (free)",
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      }
+    },
+    {
+      "id": "baidu/ernie-light-dt-1.0-intl",
+      "name": "Baidu: ERNIE-Light-DT-1.0",
+      "pricing": {
+        "prompt": "0.00000113",
+        "completion": "0.00000394"
+      }
+    },
+    {
+      "id": "cohere/command-a-plus",
+      "name": "Cohere: Command A+",
+      "pricing": {
+        "prompt": "0.0000003",
+        "completion": "0.0000015"
+      }
+    },
+    {
+      "id": "cohere/command-a",
+      "name": "Cohere: Command A",
+      "pricing": {
+        "prompt": "0.0000025",
+        "completion": "0.00001"
+      }
+    },
+    {
+      "id": "upstage/solar-mini-4-5",
+      "name": "Upstage: Solar Mini 4.5 (Preview)",
+      "pricing": {
+        "prompt": "0.00000001",
+        "completion": "0.00000004"
+      }
+    },
+    {
+      "id": "upstage/solar-pro-4-contributor",
+      "name": "Upstage: Solar Pro 4 Contributor",
+      "pricing": {
+        "prompt": "0.00000009",
+        "completion": "0.00000036"
+      }
+    },
+    {
+      "id": "bytedance-seed/seed-2-1-turbo",
+      "name": "ByteDance Seed: Seed 2.1 Turbo",
+      "pricing": {
+        "prompt": "0.0000005",
+        "completion": "0.0000025"
+      }
+    },
+    {
+      "id": "bytedance-seed/seed-2.0-lite",
+      "name": "ByteDance Seed: Seed-2.0-Lite",
+      "pricing": {
+        "prompt": "0.00000025",
+        "completion": "0.000002"
+      }
+    },
+    {
+      "id": "bytedance/ui-tars-1.5-7b",
+      "name": "ByteDance: UI-TARS 7B ",
+      "pricing": {
+        "prompt": "0.0000001",
+        "completion": "0.0000002"
+      }
+    },
+    {
+      "id": "x-ai/grok-4.7",
+      "name": "SpaceXSI: Grok 4.7",
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.000006"
+      },
+      "supported_parameters": ["reasoning"],
+      "reasoning": {
+        "supported_efforts": ["high", "low"]
+      }
+    },
+    {
+      "id": "x-ai/grok-4.7:batch",
+      "name": "SpaceXSI: Grok 4.7 (batch)",
+      "pricing": {
+        "prompt": "0.0000016",
+        "completion": "0.0000048"
+      }
+    },
+    {
+      "id": "perplexity/sonar-pro-search",
+      "name": "Perplexity: Sonar Pro Search",
+      "pricing": {
+        "prompt": "0.000003",
+        "completion": "0.000015"
+      }
+    },
+    {
+      "id": "perplexity/sonar-reasoning-pro",
+      "name": "Perplexity: Sonar Reasoning Pro",
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.000008"
+      },
+      "supported_parameters": ["reasoning"],
+      "reasoning": {
+        "supported_efforts": ["high", "medium", "low", "minimal"],
+        "default_effort": "high"
+      }
+    },
+    {
+      "id": "acme/foo-1",
+      "name": "Acme: Foo One",
+      "pricing": {
+        "prompt": "0.000001",
+        "completion": "0.000002"
+      }
+    }
+  ]
+}

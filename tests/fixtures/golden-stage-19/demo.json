@@ -1,0 +1,66 @@
+{
+  "requests": [],
+  "receipts": [
+    {
+      "id": "id-1",
+      "provider": "demo",
+      "model": "grapple-demo",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "demo://grapple/v1/messages",
+        "headers": {},
+        "body": "{\"model\":\"grapple-demo\",\"max_tokens\":16384,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"}]}"
+      },
+      "response": {
+        "stopReason": "end_turn"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "usage": {
+        "inputTokens": 2,
+        "outputTokens": 41
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "estimatedCents": 0,
+        "actualCents": 0,
+        "priceFileDate": "demo"
+      }
+    },
+    {
+      "id": "id-3",
+      "provider": "demo",
+      "model": "grapple-demo",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "demo://grapple/v1/messages",
+        "headers": {},
+        "body": "{\"model\":\"grapple-demo\",\"max_tokens\":16384,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"},{\"role\":\"assistant\",\"content\":\"You asked \\\"First question\\\". A good habit here is to write the question down before answering it. The act of writing usually exposes the part you are unsure about, and that part is the real work. Everything after it is cleanup.\"},{\"role\":\"user\",\"content\":\"Second question\"}]}"
+      },
+      "response": {
+        "stopReason": "end_turn"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "usage": {
+        "inputTokens": 45,
+        "outputTokens": 47
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "estimatedCents": 0,
+        "actualCents": 0,
+        "priceFileDate": "demo"
+      }
+    }
+  ],
+  "chat": "{\n  \"grapple\": 2,\n  \"id\": \"chat-1\",\n  \"title\": \"Golden chat\",\n  \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n  \"updatedAt\": \"2026-12-02T10:00:00.000Z\",\n  \"threads\": [\n    {\n      \"id\": \"main\",\n      \"name\": \"main\",\n      \"head\": \"assistant-4\",\n      \"forkedFrom\": null,\n      \"model\": {\n        \"provider\": \"demo\",\n        \"id\": \"grapple-demo\"\n      },\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"updatedAt\": \"2026-12-02T10:00:00.000Z\"\n    }\n  ],\n  \"messages\": [\n    {\n      \"id\": \"user-1\",\n      \"parentId\": null,\n      \"role\": \"user\",\n      \"text\": \"First question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-2\",\n      \"parentId\": \"user-1\",\n      \"role\": \"assistant\",\n      \"text\": \"You asked \\\"First question\\\". A good habit here is to write the question down before answering it. The act of writing usually exposes the part you are unsure about, and that part is the real work. Everything after it is cleanup.\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-1\"\n    },\n    {\n      \"id\": \"user-3\",\n      \"parentId\": \"assistant-2\",\n      \"role\": \"user\",\n      \"text\": \"Second question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-4\",\n      \"parentId\": \"user-3\",\n      \"role\": \"assistant\",\n      \"text\": \"You asked \\\"Second question\\\". Here is the short version: pick the smallest step you can check, do it, and keep the result. Most confusion comes from skipping a step, so when something feels off, walk the chain again from the start and the gap usually shows itself.\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-3\"\n    }\n  ],\n  \"receipts\": {\n    \"id-1\": {\n      \"id\": \"id-1\",\n      \"provider\": \"demo\",\n      \"model\": \"grapple-demo\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"demo://grapple/v1/messages\",\n        \"headers\": {},\n        \"body\": \"{\\\"model\\\":\\\"grapple-demo\\\",\\\"max_tokens\\\":16384,\\\"stream\\\":true,\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"}]}\"\n      },\n      \"response\": {\n        \"stopReason\": \"end_turn\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"usage\": {\n        \"inputTokens\": 2,\n        \"outputTokens\": 41\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"estimatedCents\": 0,\n        \"actualCents\": 0,\n        \"priceFileDate\": \"demo\"\n      }\n    },\n    \"id-3\": {\n      \"id\": \"id-3\",\n      \"provider\": \"demo\",\n      \"model\": \"grapple-demo\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"demo://grapple/v1/messages\",\n        \"headers\": {},\n        \"body\": \"{\\\"model\\\":\\\"grapple-demo\\\",\\\"max_tokens\\\":16384,\\\"stream\\\":true,\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"},{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"You asked \\\\\\\"First question\\\\\\\". A good habit here is to write the question down before answering it. The act of writing usually exposes the part you are unsure about, and that part is the real work. Everything after it is cleanup.\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Second question\\\"}]}\"\n      },\n      \"response\": {\n        \"stopReason\": \"end_turn\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"usage\": {\n        \"inputTokens\": 45,\n        \"outputTokens\": 47\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"estimatedCents\": 0,\n        \"actualCents\": 0,\n        \"priceFileDate\": \"demo\"\n      }\n    }\n  }\n}\n"
+}

@@ -1,0 +1,1 @@
+{"model":"gpt-oss:120b","messages":[{"role":"user","content":"What is an SSE event?"},{"role":"assistant","content":"A named block of text separated by a blank line."},{"role":"user","content":"Give an example."}],"stream":true,"options":{"num_predict":16384}}

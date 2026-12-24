@@ -1,0 +1,11 @@
+: OPENROUTER PROCESSING
+data: {"id":"gen-1","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[{"delta":{"content":"Hello"},"finish_reason":null}]}
+
+: OPENROUTER PROCESSING
+data: {"id":"gen-1","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[{"delta":{"content":" there"},"finish_reason":null}]}
+
+data: {"id":"gen-1","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: {"id":"gen-1","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[],"usage":{"prompt_tokens":1204,"completion_tokens":388,"prompt_tokens_details":{"cached_tokens":512},"completion_tokens_details":{"reasoning_tokens":96},"cost":0.0063}}
+
+data: [DONE]

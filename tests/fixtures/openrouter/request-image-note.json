@@ -1,0 +1,1 @@
+{"model":"acme/text","messages":[{"role":"user","content":"[Image not sent: pixel.png. Acme: Text has no image vision.]\nWhat is this?"}],"stream":true,"max_completion_tokens":16384}

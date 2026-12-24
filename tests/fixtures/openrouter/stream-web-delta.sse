@@ -1,0 +1,10 @@
+data: {"id":"gen-web-1","model":"anthropic/claude-sonnet-5.5","provider":"Anthropic","choices":[{"index":0,"delta":{"content":"The Fed "},"finish_reason":null}]}
+
+data: {"id":"gen-web-1","choices":[{"index":0,"delta":{"content":"held rates."},"finish_reason":null}]}
+
+data: {"id":"gen-web-1","choices":[{"index":0,"delta":{"content":"","annotations":[{"type":"url_citation","url_citation":{"url":"https://federalreserve.gov/newsevents/pressreleases/monetary20261216a.htm","title":"Federal Reserve issues FOMC statement","content":"held its target range steady","start_index":4,"end_index":19}},{"type":"url_citation","url_citation":{"url":"https://reuters.com/markets/us/fed-holds-rates-2026-12-16","title":"Fed holds rates, signals fewer cuts in 2027","content":"slower cuts next year","start_index":0,"end_index":19}},{"type":"url_citation","url_citation":{"url":"https://federalreserve.gov/newsevents/pressreleases/monetary20261216a.htm","title":"Federal Reserve issues FOMC statement","content":"duplicate","start_index":0,"end_index":10}}]},"finish_reason":null}]}
+
+data: {"id":"gen-web-1","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":100,"completion_tokens":20,"cost":0.0214,"server_tool_use_details":{"web_search_requests":1}}}
+
+data: [DONE]
+

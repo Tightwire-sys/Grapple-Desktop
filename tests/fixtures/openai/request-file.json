@@ -1,0 +1,1 @@
+{"model":"gpt-6.2-sol","store":false,"input":[{"role":"user","content":[{"type":"input_text","text":"Read this"},{"type":"input_text","text":"[Attached file: notes.txt, 2 lines]\nline one\nline two"}]}],"stream":true,"max_output_tokens":2048}

@@ -1,0 +1,31 @@
+{
+  "grappleTheme": 1,
+  "name": "Dusk",
+  "font": "figtree",
+  "dark": {
+    "background": "#15111b",
+    "panel": "#211a2a",
+    "card": "#2d2438",
+    "line": "#3c3149",
+    "text": "#f0eaf4",
+    "textMuted": "#b9acc4",
+    "textFaint": "#998ba6",
+    "accent": "#f2a57e",
+    "good": "#6cc99a",
+    "warning": "#f0c05c",
+    "error": "#ff7f8b"
+  },
+  "light": {
+    "background": "#e9e4ee",
+    "panel": "#fcfaff",
+    "card": "#ffffff",
+    "line": "#dad2e2",
+    "text": "#21182b",
+    "textMuted": "#5d5069",
+    "textFaint": "#695c75",
+    "accent": "#a8431c",
+    "good": "#177449",
+    "warning": "#8c5a00",
+    "error": "#b0233f"
+  }
+}

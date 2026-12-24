@@ -1,0 +1,6 @@
+data: {"id":"gen-web-2","model":"anthropic/claude-sonnet-5.5","provider":"Anthropic","choices":[{"index":0,"delta":{"content":"Rates held."},"finish_reason":null}]}
+
+data: {"id":"gen-web-2","choices":[{"index":0,"delta":{},"message":{"annotations":[{"type":"url_citation","url_citation":{"url":"https://federalreserve.gov/newsevents/pressreleases/monetary20261216a.htm","title":"Federal Reserve issues FOMC statement","content":"steady","start_index":0,"end_index":11}}]},"finish_reason":"stop"}],"usage":{"prompt_tokens":80,"completion_tokens":10,"cost":0.0121,"server_tool_use_details":{"web_search_requests":1}}}
+
+data: [DONE]
+

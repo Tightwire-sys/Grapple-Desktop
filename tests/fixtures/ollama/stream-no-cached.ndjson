@@ -1,0 +1,2 @@
+{"model":"llama3.3:70b","created_at":"2026-12-02T10:00:00.000Z","message":{"role":"assistant","content":"No cache"},"done":false}
+{"model":"llama3.3:70b","created_at":"2026-12-02T10:00:00.200Z","message":{"role":"assistant","content":""},"done":true,"done_reason":"stop","prompt_eval_count":1204,"eval_count":388}

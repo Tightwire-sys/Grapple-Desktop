@@ -1,0 +1,31 @@
+{
+  "grappleTheme": 1,
+  "name": "Foggy harbor",
+  "font": "plex",
+  "dark": {
+    "background": "#10161b",
+    "panel": "#182127",
+    "card": "#212c34",
+    "line": "#30404a",
+    "text": "#e6edf0",
+    "textMuted": "#a9b8c0",
+    "textFaint": "#8b9ca6",
+    "accent": "#e8b45c",
+    "good": "#6cc7a8",
+    "warning": "#efc070",
+    "error": "#ff8f84"
+  },
+  "light": {
+    "background": "#e2e8eb",
+    "panel": "#f8fafb",
+    "card": "#ffffff",
+    "line": "#cfd9de",
+    "text": "#15212a",
+    "textMuted": "#475862",
+    "textFaint": "#566872",
+    "accent": "#7d5200",
+    "good": "#0c7257",
+    "warning": "#8a5600",
+    "error": "#b02f22"
+  }
+}

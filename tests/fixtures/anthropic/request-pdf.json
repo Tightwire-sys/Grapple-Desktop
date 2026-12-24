@@ -1,0 +1,1 @@
+{"model":"claude-opus-5-5","max_tokens":128000,"stream":true,"messages":[{"role":"user","content":[{"type":"document","source":{"type":"base64","media_type":"application/pdf","data":"JVBERi0xLjQK"}},{"type":"text","text":"Make me a one-page summary of unit 3 from my notes."}]}]}

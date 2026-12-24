@@ -1,0 +1,7 @@
+data: {"id":"gen-len","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[{"delta":{"content":"Working","tool_calls":[{"index":0,"id":"call_cut","type":"function","function":{"name":"create_file","arguments":"{\"path\":\"draft.md\""}}]},"finish_reason":null}]}
+
+data: {"id":"gen-len","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[{"delta":{},"finish_reason":"length"}]}
+
+data: {"id":"gen-len","model":"deepseek/deepseek-v4","provider":"DeepInfra","choices":[],"usage":{"prompt_tokens":10,"completion_tokens":16384,"cost":0.0005}}
+
+data: [DONE]

@@ -1,0 +1,5 @@
+data: {"type":"response.created","response":{"id":"resp_uni","model":"gpt-6.2-sol"}}
+
+data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":"안녕 👋"}
+
+data: {"type":"response.completed","response":{"id":"resp_uni","model":"gpt-6.2-sol","status":"completed","usage":{"input_tokens":10,"output_tokens":2}}}

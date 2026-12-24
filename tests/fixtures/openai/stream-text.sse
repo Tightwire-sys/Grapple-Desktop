@@ -1,0 +1,9 @@
+data: {"type":"response.created","response":{"id":"resp_test_1","model":"gpt-6.2-sol"}}
+
+data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":"Hello"}
+
+data: {"type":"response.output_text.delta","output_index":0,"content_index":0,"delta":" there"}
+
+data: {"type":"response.output_item.done","output_index":0,"item":{"id":"msg_test_1","type":"message","role":"assistant","status":"completed","phase":"final_answer","content":[{"type":"output_text","text":"Hello there","annotations":[]}]}}
+
+data: {"type":"response.completed","response":{"id":"resp_test_1","model":"gpt-6.2-sol","status":"completed","usage":{"input_tokens":120,"output_tokens":30,"input_tokens_details":{"cached_tokens":40,"cache_write_tokens":10},"output_tokens_details":{"reasoning_tokens":5}}}}

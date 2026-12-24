@@ -1,0 +1,1 @@
+{"model":"claude-opus-5-5","max_tokens":128000,"stream":true,"system":"About the person you are helping (from Grapple memory):\n- I write in American English.\n- My defense is in April 2027.","messages":[{"role":"user","content":"Hello"}]}

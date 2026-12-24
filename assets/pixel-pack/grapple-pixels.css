@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Grapple Pixel System v2 — Blueprint Tokens + Auto 3-Tone Shading (Tauri v2)
+   --------------------------------------------------------------------------
+   Change ONE variable (--px-accent) or [data-palette] / [data-theme] and
+   every splash screen, 3-tone desktop folder, receipt edge, empty state,
+   and 16px UI icon recolors systematically via CSS color-mix().
+   ========================================================================== */
+
+:root {
+  /* Blueprint Light Surface & Ink */
+  --px-bg: #F6F7F9;
+  --px-panel: #FFFFFF;
+  --px-sunk: #ECEEF2;
+  --px-line: #DCE0E6;
+  --px-line2: #C5CBD4;
+  --px-fg: #0E1420;
+  --px-mute: #515B6B;
+  --px-faint: #626B7A;
+
+  /* Core Brand & State Seeds */
+  --px-accent: #2B59FF;
+  --px-ok: #127A4B;
+  --px-warn: #B42318;
+
+  /* Automatic 3-Tone Pixel Shading Ramp (works with ANY custom --px-accent!) */
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 62%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 68%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 13%, var(--px-panel));
+  --px-surface: #FFFFFF;
+
+  --px-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --px-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --px-bg: #0F1217;
+    --px-panel: #161A21;
+    --px-sunk: #0B0E12;
+    --px-line: #262C36;
+    --px-line2: #363E4B;
+    --px-fg: #E6EAF0;
+    --px-mute: #9DA6B4;
+    --px-faint: #8A93A2;
+    --px-accent: #6B8CFF;
+    --px-ok: #4CC38A;
+    --px-warn: #FF7A6E;
+    --px-accent-hi: color-mix(in srgb, var(--px-accent) 68%, #FFFFFF);
+    --px-accent-lo: color-mix(in srgb, var(--px-accent) 55%, #000000);
+    --px-accent-soft: color-mix(in srgb, var(--px-accent) 18%, var(--px-panel));
+    --px-surface: #E6EAF0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --px-bg: #0F1217;
+  --px-panel: #161A21;
+  --px-sunk: #0B0E12;
+  --px-line: #262C36;
+  --px-line2: #363E4B;
+  --px-fg: #E6EAF0;
+  --px-mute: #9DA6B4;
+  --px-faint: #8A93A2;
+  --px-accent: #6B8CFF;
+  --px-ok: #4CC38A;
+  --px-warn: #FF7A6E;
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 68%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 55%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 18%, var(--px-panel));
+  --px-surface: #E6EAF0;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Built-in Accent Palettes (apply on <html> or any individual folder/card!)
+   ========================================================================== */
+
+[data-palette="blueprint"] { --px-accent: #2B59FF; }
+:root[data-theme="dark"] [data-palette="blueprint"],
+:root[data-theme="dark"][data-palette="blueprint"] { --px-accent: #6B8CFF; }
+
+[data-palette="emerald"] { --px-accent: #0F8A5F; }
+:root[data-theme="dark"] [data-palette="emerald"],
+:root[data-theme="dark"][data-palette="emerald"] { --px-accent: #3FD19C; }
+
+[data-palette="ember"] { --px-accent: #D94E1F; }
+:root[data-theme="dark"] [data-palette="ember"],
+:root[data-theme="dark"][data-palette="ember"] { --px-accent: #FF7B4D; }
+
+[data-palette="violet"] { --px-accent: #6D3DF5; }
+:root[data-theme="dark"] [data-palette="violet"],
+:root[data-theme="dark"][data-palette="violet"] { --px-accent: #A585FF; }
+
+[data-palette="amber"] { --px-accent: #B86B00; }
+:root[data-theme="dark"] [data-palette="amber"],
+:root[data-theme="dark"][data-palette="amber"] { --px-accent: #F5B041; }
+
+[data-palette="ink"] { --px-accent: #1B2230; }
+:root[data-theme="dark"] [data-palette="ink"],
+:root[data-theme="dark"][data-palette="ink"] { --px-accent: #D6DCE6; }
+
+/* Recompute derived ramp whenever a nested element overrides data-palette */
+[data-palette] {
+  --px-accent-hi: color-mix(in srgb, var(--px-accent) 64%, #FFFFFF);
+  --px-accent-lo: color-mix(in srgb, var(--px-accent) 62%, #000000);
+  --px-accent-soft: color-mix(in srgb, var(--px-accent) 15%, var(--px-panel));
+}
+
+/* ==========================================================================
+   Crisp Pixel Utilities & Grapple Chrome Decorations
+   ========================================================================== */
+
+.px-svg {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+  overflow: visible;
+}
+.px-svg.px-block { display: block; }
+
+/* Home Desktop dot-matrix canvas (matches Grapple Files view) */
+.px-desktop-grid {
+  background-color: var(--px-bg);
+  background-image: radial-gradient(var(--px-line2) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Dotted rope horizontal divider */
+.px-rope-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  color: var(--px-line2);
+}
+.px-rope-divider::before,
+.px-rope-divider::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+}
+.px-rope-divider.px-accent { color: var(--px-accent); }
+
+/* Receipt card with crisp pixel-sawtooth bottom edge */
+.px-receipt-card {
+  position: relative;
+  background: var(--px-panel);
+  border: 1px solid var(--px-line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 16px 16px 14px;
+  font-family: var(--px-mono);
+  font-size: 11.5px;
+  color: var(--px-fg);
+}
+.px-receipt-edge {
+  display: block;
+  width: 100%;
+  height: 8px;
+  background:
+    linear-gradient(135deg, var(--px-panel) 50%, transparent 50%) 0 0 / 12px 8px repeat-x,
+    linear-gradient(225deg, var(--px-panel) 50%, transparent 50%) 0 0 / 12px 8px repeat-x;
+  filter: drop-shadow(0 1px 0 var(--px-line));
+}
+
+/* Tauri frameless splash window shell */
+.px-splash-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--px-panel);
+  color: var(--px-fg);
+  border: 1px solid var(--px-line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  font-family: var(--px-font);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.px-splash-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--px-line);
+}
+.px-splash-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--px-mono);
+  font-size: 11px;
+  color: var(--px-faint);
+}
+
+/* Pixel-stepped progress bar */
+.px-progress {
+  position: relative;
+  height: 6px;
+  background: var(--px-sunk);
+  border: 1px solid var(--px-line);
+  overflow: hidden;
+}
+.px-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--px-accent) 0 6px, transparent 6px 8px);
+  transition: width 120ms steps(8);
+}
+
+/* Model chip + Key Guard badge */
+.px-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--px-line2);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--px-mute);
+  background: var(--px-panel);
+}
+.px-chip.is-lit {
+  border-color: var(--px-accent);
+  color: var(--px-accent);
+  background: var(--px-accent-soft);
+}
+.px-chip.is-jolt { transform: translateX(2px); }
+
+.px-keyguard-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--px-ok);
+  border-radius: 5px;
+  font-family: var(--px-mono);
+  font-size: 11px;
+  color: var(--px-ok);
+  background: color-mix(in srgb, var(--px-ok) 10%, var(--px-panel));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-progress-fill { transition: none; }
+}
+
+/* ==========================================================================
+   Multi-Hook Startup Logo Assembly Palette (7 semantic hook colors)
+   Automatically adapts to light/dark mode; hook 1 tracks --px-accent.
+   ========================================================================== */
+:root {
+  --px-hook-1: var(--px-accent);
+  --px-hook-2: #0F8A5F;
+  --px-hook-3: #D94E1F;
+  --px-hook-4: #6D3DF5;
+  --px-hook-5: #B86B00;
+  --px-hook-6: #0D7A8A;
+  --px-hook-7: #C42B6E;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --px-hook-1: var(--px-accent);
+    --px-hook-2: #3FD19C;
+    --px-hook-3: #FF7B4D;
+    --px-hook-4: #A585FF;
+    --px-hook-5: #F5B041;
+    --px-hook-6: #44C8DC;
+    --px-hook-7: #F06AA5;
+  }
+}
+:root[data-theme="dark"] {
+  --px-hook-1: var(--px-accent);
+  --px-hook-2: #3FD19C;
+  --px-hook-3: #FF7B4D;
+  --px-hook-4: #A585FF;
+  --px-hook-5: #F5B041;
+  --px-hook-6: #44C8DC;
+  --px-hook-7: #F06AA5;
+}
+
+/* Receipt proof stamps & composable folder overlays */
+.px-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--px-accent);
+  border-radius: 5px;
+  font-family: var(--px-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--px-accent);
+  background: var(--px-accent-soft);
+}
+.px-stamp.is-ok {
+  border-color: var(--px-ok);
+  color: var(--px-ok);
+  background: color-mix(in srgb, var(--px-ok) 11%, var(--px-panel));
+}
+.px-stamp.is-warn {
+  border-color: var(--px-warn);
+  color: var(--px-warn);
+  background: color-mix(in srgb, var(--px-warn) 11%, var(--px-panel));
+}
+.px-folder-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.px-folder-overlay {
+  position: absolute;
+  right: -2px;
+  bottom: 2px;
+  pointer-events: none;
+}

@@ -1,0 +1,3 @@
+data: {"type":"response.created","response":{"id":"resp_fail","model":"gpt-6.2-sol"}}
+
+data: {"type":"response.failed","response":{"id":"resp_fail","model":"gpt-6.2-sol","status":"failed","error":{"code":"server_error","message":"Boom"},"usage":{"input_tokens":20,"output_tokens":0}}}

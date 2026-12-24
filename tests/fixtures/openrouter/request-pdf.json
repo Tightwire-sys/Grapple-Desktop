@@ -1,0 +1,1 @@
+{"model":"deepseek/deepseek-v4","messages":[{"role":"user","content":[{"type":"text","text":"[Attached file: unit-3-notes.pdf, 2 pages]\n--- page 1 of 2 ---\nUnit 3: Trigonometric and polar functions.\n--- page 2 of 2 ---\nPolar coordinates and vectors.\n"},{"type":"text","text":"Make me a one-page summary of unit 3 from my notes."}]}],"stream":true,"max_completion_tokens":16384}

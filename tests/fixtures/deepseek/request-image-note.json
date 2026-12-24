@@ -1,0 +1,1 @@
+{"model":"deepseek-v4-pro","messages":[{"role":"user","content":"[Image not sent: pixel.png. DeepSeek V4 Pro has no image vision.]\nWhat is this?"}],"stream":true,"stream_options":{"include_usage":true},"max_tokens":16384}

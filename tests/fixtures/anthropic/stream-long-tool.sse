@@ -1,0 +1,375 @@
+event: message_start
+data: {"type":"message_start","message":{"id":"msg_TEST_long_tool","type":"message","role":"assistant","model":"claude-haiku-5-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":42,"output_tokens":1}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_TEST_long","name":"create_file","input":{}}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"path\":\"study-guide.md\",\"contents\":\"# The Water Cycle\\n\\nParagraph 1: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can r"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"eview it quickly and remember how the parts connect.\\n\\nParagraph 2: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can rev"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"iew it quickly and remember how the parts connect.\\n\\nParagraph 3: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can revie"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"w it quickly and remember how the parts connect.\\n\\nParagraph 4: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"it quickly and remember how the parts connect.\\n\\nParagraph 5: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" quickly and remember how the parts connect.\\n\\nParagraph 6: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it q"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"uickly and remember how the parts connect.\\n\\nParagraph 7: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it qui"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ckly and remember how the parts connect.\\n\\nParagraph 8: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quick"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ly and remember how the parts connect.\\n\\nParagraph 9: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" and remember how the parts connect.\\n\\nParagraph 10: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"and remember how the parts connect.\\n\\nParagraph 11: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly a"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"nd remember how the parts connect.\\n\\nParagraph 12: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly an"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"d remember how the parts connect.\\n\\nParagraph 13: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" remember how the parts connect.\\n\\nParagraph 14: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"remember how the parts connect.\\n\\nParagraph 15: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and r"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"emember how the parts connect.\\n\\nParagraph 16: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and re"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"member how the parts connect.\\n\\nParagraph 17: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and rem"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ember how the parts connect.\\n\\nParagraph 18: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and reme"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"mber how the parts connect.\\n\\nParagraph 19: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remem"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ber how the parts connect.\\n\\nParagraph 20: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and rememb"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"er how the parts connect.\\n\\nParagraph 21: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remembe"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"r how the parts connect.\\n\\nParagraph 22: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" how the parts connect.\\n\\nParagraph 23: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"how the parts connect.\\n\\nParagraph 24: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember h"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ow the parts connect.\\n\\nParagraph 25: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember ho"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"w the parts connect.\\n\\nParagraph 26: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" the parts connect.\\n\\nParagraph 27: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"the parts connect.\\n\\nParagraph 28: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"he parts connect.\\n\\nParagraph 29: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how th"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"e parts connect.\\n\\nParagraph 30: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" parts connect.\\n\\nParagraph 31: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"parts connect.\\n\\nParagraph 32: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the p"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"arts connect.\\n\\nParagraph 33: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the pa"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"rts connect.\\n\\nParagraph 34: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the par"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ts connect.\\n\\nParagraph 35: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the part"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"s connect.\\n\\nParagraph 36: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" connect.\\n\\nParagraph 37: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"connect.\\n\\nParagraph 38: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts c"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"onnect.\\n\\nParagraph 39: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts co"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"nnect.\\n\\nParagraph 40: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts con"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"nect.\\n\\nParagraph 41: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts conn"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ect.\\n\\nParagraph 42: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts conne"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ct.\\n\\nParagraph 43: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connec"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"t.\\n\\nParagraph 44: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":".\\n\\nParagraph 45: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect."}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\\n\\nParagraph 46: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"n\\nParagraph 47: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"\\nParagraph 48: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"nParagraph 49: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\n"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"Paragraph 50: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nP"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"aragraph 51: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nPa"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ragraph 52: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nPar"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"agraph 53: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nPara"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"graph 54: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParag"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"raph 55: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"aph 56: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagra"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ph 57: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagrap"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"h 58: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" 59: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"60: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 6"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"1: The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 62"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":": The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 63:"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 64: "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"The water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 65: T"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"he water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 66: Th"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"e water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 67: The"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 68: The "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"water cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 69: The w"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ater cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 70: The wa"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ter cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 71: The wat"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"er cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 72: The wate"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"r cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 73: The water"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 74: The water "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"cycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 75: The water c"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ycle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 76: The water cy"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"cle moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 77: The water cyc"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"le moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 78: The water cycl"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"e moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 79: The water cycle"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 80: The water cycle "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"moves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 81: The water cycle m"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"oves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 82: The water cycle mo"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ves moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 83: The water cycle mov"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"es moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 84: The water cycle move"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"s moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 85: The water cycle moves"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 86: The water cycle moves "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"moisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 87: The water cycle moves m"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"oisture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 88: The water cycle moves mo"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"isture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 89: The water cycle moves moi"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"sture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 90: The water cycle moves mois"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ture through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 91: The water cycle moves moist"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ure through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 92: The water cycle moves moistu"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"re through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 93: The water cycle moves moistur"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"e through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 94: The water cycle moves moisture"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 95: The water cycle moves moisture "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"through evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 96: The water cycle moves moisture t"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"hrough evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 97: The water cycle moves moisture th"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"rough evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 98: The water cycle moves moisture thr"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ough evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 99: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 100: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 101: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 102: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 103: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 104: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 105: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 106: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 107: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 108: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 109: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 110: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 111: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 112: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 113: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 114: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 115: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 116: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 117: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 118: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 119: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\\n\\nParagraph 120: The water cycle moves moisture thro"}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"ugh evaporation, condensation, precipitation and collection. This study guide explains each step in plain English so a reader can review it quickly and remember how the parts connect.\"}"}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{"output_tokens":4200}}
+
+event: message_stop
+data: {"type":"message_stop"}
+

@@ -1,0 +1,17 @@
+{
+  "requestId": "exa_TEST_1",
+  "results": [
+    {
+      "title": "Exa Result",
+      "url": "https://example.com/exa",
+      "id": "exa-1",
+      "text": "Exa returns extracted page text and highlights."
+    },
+    {
+      "title": "Highlights Only",
+      "url": "https://example.org/exa",
+      "id": "exa-2",
+      "highlights": ["A highlighted snippet from the second result."]
+    }
+  ]
+}

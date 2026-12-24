@@ -1,0 +1,1 @@
+{"model":"deepseek/deepseek-v4","messages":[{"role":"system","content":"About the person you are helping (from Grapple memory):\n- I write in American English.\n- My defense is in April 2027."},{"role":"user","content":"Hello"}],"stream":true,"max_completion_tokens":16384}

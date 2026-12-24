@@ -1,0 +1,31 @@
+{
+  "grappleTheme": 1,
+  "name": "Moss",
+  "font": "figtree",
+  "dark": {
+    "background": "#0e1512",
+    "panel": "#17211c",
+    "card": "#202d26",
+    "line": "#2d3c34",
+    "text": "#e6eee8",
+    "textMuted": "#a5b5aa",
+    "textFaint": "#86988c",
+    "accent": "#a3c981",
+    "good": "#63c7a0",
+    "warning": "#e8b95a",
+    "error": "#ff8a78"
+  },
+  "light": {
+    "background": "#e3eae3",
+    "panel": "#fafcf9",
+    "card": "#ffffff",
+    "line": "#d3ddd4",
+    "text": "#16211a",
+    "textMuted": "#4b5c51",
+    "textFaint": "#5a6a5f",
+    "accent": "#3d6b22",
+    "good": "#0d7454",
+    "warning": "#8f5a00",
+    "error": "#b3321f"
+  }
+}

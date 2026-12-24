@@ -1,0 +1,22 @@
+{
+  "name": "ask-16",
+  "note": "PM, 2026-12-17: the Ask button's speech bubble with a question mark (stage 58, owner picked A). Channels as ICON_CHANNEL_FILL.",
+  "grid": [
+    "................",
+    "....KKKKKKKK....",
+    "...KPPPPPPPPK...",
+    "..KPPPP22PPPPK..",
+    "..KPPP2PP2PPPK..",
+    "..KPPPPPP2PPPK..",
+    "..KPPPPP2PPPPK..",
+    "..KPPPP2PPPPPK..",
+    "..KPPPPPPPPPPK..",
+    "..KPPPP2PPPPPK..",
+    "...KPPPPPPPPK...",
+    "....KKKPKKKK....",
+    "......KPK.......",
+    ".......KK.......",
+    "................",
+    "................"
+  ]
+}

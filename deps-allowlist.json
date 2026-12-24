@@ -1,0 +1,78 @@
+{
+  "_note": "Every dependency Grapple may have. Owned by the PM. A test fails if package.json or src-tauri/Cargo.toml lists anything not here. Ask in your report if you need something new.",
+  "npm": {
+    "dependencies": [
+      "react",
+      "react-dom",
+      "@base-ui/react",
+      "@tauri-apps/api",
+      "@fontsource/ibm-plex-sans",
+      "@fontsource/ibm-plex-mono",
+      "@fontsource/figtree",
+      "react-markdown",
+      "remark-gfm",
+      "remark-math",
+      "rehype-katex",
+      "katex",
+      "@codemirror/state",
+      "@codemirror/view",
+      "@codemirror/commands",
+      "@codemirror/search",
+      "pdfjs-dist",
+      "docx-preview",
+      "jszip",
+      "lexical",
+      "@lexical/react",
+      "@lexical/rich-text",
+      "@lexical/markdown",
+      "@lexical/list",
+      "@lexical/link",
+      "@lexical/code",
+      "@lexical/history",
+      "@lexical/utils",
+      "@lexical/selection",
+      "diff",
+      "chart.js",
+      "d3",
+      "@tailwindcss/browser"
+    ],
+    "devDependencies": [
+      "@tauri-apps/cli",
+      "vite",
+      "@vitejs/plugin-react",
+      "typescript",
+      "@types/react",
+      "@types/react-dom",
+      "@types/node",
+      "vitest",
+      "jsdom",
+      "@testing-library/react",
+      "playwright"
+    ]
+  },
+  "cargo": {
+    "dependencies": [
+      "tauri",
+      "serde",
+      "serde_json",
+      "reqwest",
+      "keyring",
+      "tauri-plugin-opener",
+      "tauri-plugin-dialog",
+      "tauri-plugin-updater",
+      "sha2",
+      "base64",
+      "getrandom",
+      "whisper-rs",
+      "typst",
+      "typst-pdf",
+      "typst-layout",
+      "typst-kit",
+      "regex"
+    ],
+    "build-dependencies": [
+      "tauri-build"
+    ],
+    "dev-dependencies": []
+  }
+}

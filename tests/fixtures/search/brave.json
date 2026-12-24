@@ -1,0 +1,18 @@
+{
+  "type": "search",
+  "web": {
+    "type": "search",
+    "results": [
+      {
+        "title": "Grapple &amp; Search",
+        "url": "https://example.com/grapple",
+        "description": "Grapple <strong>searches</strong> the web with your own key."
+      },
+      {
+        "title": "Second result",
+        "url": "https://example.org/second",
+        "description": "A second short snippet."
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+data: {"type":"response.created","response":{"id":"resp_err","model":"gpt-6.2-sol"}}
+
+data: {"type":"error","code":"rate_limit_exceeded","message":"Too fast"}

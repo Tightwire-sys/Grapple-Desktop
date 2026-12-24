@@ -1,0 +1,77 @@
+{
+  "requests": [
+    "{\"model\":\"claude-opus-5-5\",\"max_tokens\":128000,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"}]}",
+    "{\"model\":\"claude-opus-5-5\",\"max_tokens\":128000,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"},{\"role\":\"assistant\",\"content\":\"Hello, world. 안녕 👋\"},{\"role\":\"user\",\"content\":\"Second question\"}]}"
+  ],
+  "receipts": [
+    {
+      "id": "id-1",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21"
+        },
+        "body": "{\"model\":\"claude-opus-5-5\",\"max_tokens\":128000,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_GOLDEN_1",
+        "stopReason": "end_turn"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 5
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "actualCents": 0.0148,
+        "priceFileDate": "2026-12-23"
+      }
+    },
+    {
+      "id": "id-3",
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "startedAt": "2026-12-02T10:00:00.000Z",
+      "request": {
+        "url": "https://api.anthropic.com/v1/messages",
+        "headers": {
+          "content-type": "application/json",
+          "anthropic-version": "2026-10-21"
+        },
+        "body": "{\"model\":\"claude-opus-5-5\",\"max_tokens\":128000,\"stream\":true,\"messages\":[{\"role\":\"user\",\"content\":\"First question\"},{\"role\":\"assistant\",\"content\":\"Hello, world. 안녕 👋\"},{\"role\":\"user\",\"content\":\"Second question\"}]}"
+      },
+      "response": {
+        "status": 200,
+        "requestId": "req_GOLDEN_2",
+        "stopReason": "end_turn"
+      },
+      "prefix": {
+        "memory": "none",
+        "memoryHash": null,
+        "aboutHash": null,
+        "tools": []
+      },
+      "usage": {
+        "inputTokens": 12,
+        "outputTokens": 5
+      },
+      "finishedAt": "2026-12-02T10:00:00.000Z",
+      "cost": {
+        "actualCents": 0.0148,
+        "priceFileDate": "2026-12-23"
+      }
+    }
+  ],
+  "chat": "{\n  \"grapple\": 2,\n  \"id\": \"chat-1\",\n  \"title\": \"Golden chat\",\n  \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n  \"updatedAt\": \"2026-12-02T10:00:00.000Z\",\n  \"threads\": [\n    {\n      \"id\": \"main\",\n      \"name\": \"main\",\n      \"head\": \"assistant-4\",\n      \"forkedFrom\": null,\n      \"model\": {\n        \"provider\": \"anthropic\",\n        \"id\": \"claude-opus-5-5\"\n      },\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"updatedAt\": \"2026-12-02T10:00:00.000Z\"\n    }\n  ],\n  \"messages\": [\n    {\n      \"id\": \"user-1\",\n      \"parentId\": null,\n      \"role\": \"user\",\n      \"text\": \"First question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-2\",\n      \"parentId\": \"user-1\",\n      \"role\": \"assistant\",\n      \"text\": \"Hello, world. 안녕 👋\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-1\"\n    },\n    {\n      \"id\": \"user-3\",\n      \"parentId\": \"assistant-2\",\n      \"role\": \"user\",\n      \"text\": \"Second question\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"assistant-4\",\n      \"parentId\": \"user-3\",\n      \"role\": \"assistant\",\n      \"text\": \"Hello, world. 안녕 👋\",\n      \"createdAt\": \"2026-12-02T10:00:00.000Z\",\n      \"receiptId\": \"id-3\"\n    }\n  ],\n  \"receipts\": {\n    \"id-1\": {\n      \"id\": \"id-1\",\n      \"provider\": \"anthropic\",\n      \"model\": \"claude-opus-5-5\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"https://api.anthropic.com/v1/messages\",\n        \"headers\": {\n          \"content-type\": \"application/json\",\n          \"anthropic-version\": \"2026-10-21\"\n        },\n        \"body\": \"{\\\"model\\\":\\\"claude-opus-5-5\\\",\\\"max_tokens\\\":128000,\\\"stream\\\":true,\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"}]}\"\n      },\n      \"response\": {\n        \"status\": 200,\n        \"requestId\": \"req_GOLDEN_1\",\n        \"stopReason\": \"end_turn\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"usage\": {\n        \"inputTokens\": 12,\n        \"outputTokens\": 5\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"actualCents\": 0.0148,\n        \"priceFileDate\": \"2026-12-23\"\n      }\n    },\n    \"id-3\": {\n      \"id\": \"id-3\",\n      \"provider\": \"anthropic\",\n      \"model\": \"claude-opus-5-5\",\n      \"startedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"request\": {\n        \"url\": \"https://api.anthropic.com/v1/messages\",\n        \"headers\": {\n          \"content-type\": \"application/json\",\n          \"anthropic-version\": \"2026-10-21\"\n        },\n        \"body\": \"{\\\"model\\\":\\\"claude-opus-5-5\\\",\\\"max_tokens\\\":128000,\\\"stream\\\":true,\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"First question\\\"},{\\\"role\\\":\\\"assistant\\\",\\\"content\\\":\\\"Hello, world. 안녕 👋\\\"},{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Second question\\\"}]}\"\n      },\n      \"response\": {\n        \"status\": 200,\n        \"requestId\": \"req_GOLDEN_2\",\n        \"stopReason\": \"end_turn\"\n      },\n      \"prefix\": {\n        \"memory\": \"none\",\n        \"memoryHash\": null,\n        \"aboutHash\": null,\n        \"tools\": []\n      },\n      \"usage\": {\n        \"inputTokens\": 12,\n        \"outputTokens\": 5\n      },\n      \"finishedAt\": \"2026-12-02T10:00:00.000Z\",\n      \"cost\": {\n        \"actualCents\": 0.0148,\n        \"priceFileDate\": \"2026-12-23\"\n      }\n    }\n  }\n}\n"
+}

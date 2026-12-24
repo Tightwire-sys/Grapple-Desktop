@@ -1,0 +1,5 @@
+data: {"id":"chatcmpl-usage","model":"deepseek-flash","choices":[{"index":0,"delta":{"content":"Hi"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-usage","model":"deepseek-flash","choices":[{"index":0,"delta":{},"finish_reason":"stop"}],"usage":{"prompt_tokens":1204,"prompt_cache_hit_tokens":512,"prompt_cache_miss_tokens":692,"completion_tokens":388,"completion_tokens_details":{"reasoning_tokens":96}}}
+
+data: [DONE]

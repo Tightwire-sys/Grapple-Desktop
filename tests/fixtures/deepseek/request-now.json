@@ -1,0 +1,1 @@
+{"model":"deepseek-flash","messages":[{"role":"user","content":"[Local time from Grapple, not written by the person: Tue 2026-12-15, 10:24 PM, America/New_York]\n\nHello"}],"stream":true,"stream_options":{"include_usage":true},"max_tokens":16384}

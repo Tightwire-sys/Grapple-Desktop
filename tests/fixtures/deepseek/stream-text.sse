@@ -1,0 +1,11 @@
+: keep-alive
+
+data: {"id":"chatcmpl-8f2c1d","model":"deepseek-flash","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}
+
+: keep-alive
+
+data: {"id":"chatcmpl-8f2c1d","model":"deepseek-flash","choices":[{"index":0,"delta":{"content":" there"},"finish_reason":null}]}
+
+data: {"id":"chatcmpl-8f2c1d","model":"deepseek-flash","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
