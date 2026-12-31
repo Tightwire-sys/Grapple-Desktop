@@ -1,42 +1,58 @@
 <p align="center">
-  <img src="assets/brand-hook-g/app-icon-1024.png" width="112" alt="Grapple's app icon">
+  <img src="docs/release/readme/banner.png" alt="Grapple. See what was sent. See what it cost. Beside it, a receipt for one reply: the model, the tokens, the price of each and a total of 0.22¢.">
 </p>
 
-<h1 align="center">Grapple</h1>
+**Grapple is a Mac app for working with AI models.** Bring your own keys for Claude, DeepSeek, OpenAI and OpenRouter, or run models on your own Mac with Ollama. Every reply comes with a receipt.
 
-<p align="center">
-  An all-in-one AI app for your Mac that shows you exactly what it sends and what it costs.<br>
-  Free and source available, by Tightwire Systems.
+[**Visit the website**](https://tightwiresystems.com/grapple.html), [**download for Mac**](https://github.com/Tightwire-sys/Grapple-Desktop/releases/latest) (Apple silicon, macOS 14 or later), or [build it yourself](#build-it-yourself). It's free and source available, by Tightwire Systems.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/release/readme/app-dark.png">
+  <img src="docs/release/readme/app-light.png" alt="A chat in Grapple, with its folder on the left and the receipt for the reply on the right">
+</picture>
 </p>
 
-![A chat in Grapple, with its folder on the left and the receipt for the reply on the right](docs/release/screenshot.png)
+> [!NOTE]
+> This is an early alpha. Expect rough edges, and keep a backup of anything important.
 
-Use Claude, DeepSeek, OpenAI, many more models through OpenRouter, or local models through Ollama, all in one place and with your own keys.
+## Open a receipt and check
 
-> **This is an early alpha.** Expect rough edges, and keep a backup of anything important.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/release/readme/request-dark.png">
+  <img align="right" width="346" src="docs/release/readme/request-light.png" alt="The What was sent section of a receipt, showing the address, the headers and the raw request">
+</picture>
 
-## What it does
+A receipt shows the model, the tokens, the price and the time each step took. Open it further and you can read the request itself, exactly as it left your Mac.
 
-- **Receipts.** Every reply has one, with the tokens, the cost and the exact request that was sent.
-- **Your files.** Chats are plain files in folders on your Mac. A model can read and write in a folder when you turn on Tools.
-- **Web search and deep research**, with sources.
-- **Threads.** Branch a chat from any reply, or redo it with another model.
-- **Skills, memory and MCP servers**, so models know how you work and can use your other tools.
-- **Lower costs.** Grapple reuses the provider's cache, trims noisy tool results and summarizes long chats.
+If Grapple trimmed a noisy tool result or summarized older messages, the receipt says so, with the numbers.
 
-## Install
+Your key is never on it.
 
-You need a Mac with Apple silicon and macOS 14 or later.
+<br clear="both">
 
-1. Download the latest `.dmg` from [Releases](https://github.com/Tightwire-sys/Grapple-Desktop/releases).
-2. Open it and drag Grapple to your Applications folder.
-3. Open Grapple and connect a provider, or use a local model through Ollama.
+## More than a chat window
 
-Grapple checks GitHub for updates once a day. You can turn that off in Settings, About.
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/release/readme/files.svg" width="44" alt=""><br><b>Works in your folders</b><br>Chats are files on your Mac. Turn on Tools and a model can read and write next to them. You approve each change first.</td>
+    <td width="50%" valign="top"><img src="docs/release/readme/web.svg" width="44" alt=""><br><b>Looks things up</b><br>Search the web in any chat, or start deep research with a plan you approve and a spending limit you set.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/release/readme/threads.svg" width="44" alt=""><br><b>Branches</b><br>Start a thread from any reply, or redo a reply with a different model, without losing your place.</td>
+    <td valign="top"><img src="docs/release/readme/memory.svg" width="44" alt=""><br><b>Learns how you work</b><br>Give it memory, skills and MCP servers, so models know your habits and can use your other tools.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/release/readme/costs.svg" width="44" alt=""><br><b>Spends less</b><br>Grapple reuses the provider's cache, trims noisy tool results and summarizes long chats.</td>
+    <td valign="top"><img src="docs/release/readme/dictation.svg" width="44" alt=""><br><b>Takes dictation</b><br>Talk instead of typing. Speech is turned into text on your Mac, not on a server.</td>
+  </tr>
+</table>
 
-## Your keys and your data
+## Your keys and chats stay with you
 
-Keys are stored in the macOS Keychain, never in a chat, a receipt or a log. Messages go straight from your Mac to the provider you chose, with no Grapple server in between. Grapple collects no usage data.
+Keys are kept in the macOS Keychain, never in a chat, a receipt or a log. Messages go straight from your Mac to the provider you chose, with no Grapple server in between. Grapple collects no usage data.
+
+It checks GitHub for updates once a day, and you can turn that off in Settings, About.
 
 ## Build it yourself
 
@@ -49,12 +65,8 @@ npm run tauri dev
 
 `npm run check` runs every test. The layout tests also need `npx playwright install chromium`.
 
-## Feedback
+## Feedback and license
 
 Write to team@tightwiresystems.com, or use Settings, About, Send feedback.
 
-## License
-
-Grapple is source available under the [Functional Source License](LICENSE.md) (FSL-1.1-ALv2). You can read, use and change the code for anything except a competing commercial product or service. Each version becomes Apache 2.0 two years after its release.
-
-The open source software Grapple is built with is listed in Settings, About, Credits.
+The code is under the [Functional Source License](LICENSE.md) (FSL-1.1-ALv2). You can read, use and change it for anything except a competing commercial product or service. Each version becomes Apache 2.0 two years after its release.
