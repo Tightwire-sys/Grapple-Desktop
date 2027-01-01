@@ -75,6 +75,9 @@ export const SUMMARY_KEEP_UNKNOWN_TOKENS = 40_000;
 export const SUMMARY_MAX_OUTPUT_TOKENS = 8_000;
 export const SUMMARY_PART_FRACTION = 0.6;
 export const SUMMARY_MAX_PARTS = 5;
+export const SUMMARY_MIN_TOKENS = 1_000;
+export const SUMMARY_TARGET_FRACTION = 0.5;
+export const SUMMARY_TARGET_MAX_TOKENS = 4_000;
 
 /**
  * Claude's maximum output per model, from

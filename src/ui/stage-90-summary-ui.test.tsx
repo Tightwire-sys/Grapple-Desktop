@@ -5,8 +5,12 @@ import App from "./App";
 import { ReplyDepsProvider } from "./reply-deps";
 import type { ReplyDeps } from "../core/run-reply";
 import type { SendRequest } from "../core/providers/send-events";
-import { parseChat } from "../core/chat-file";
+import { parseChat, serializeChat } from "../core/chat-file";
 import type { ChatFile } from "../core/chat-file";
+import { costTotals } from "../core/library-view";
+import type { ModelRef } from "../core/types";
+import { rememberOpenRouterModels } from "./model-names";
+import { clearModelCache } from "./model-picker/ModelPicker";
 import { getAppInfo } from "../ipc/app";
 import { deleteKey, keyStatus } from "../ipc/keys";
 import { cancelSend } from "../ipc/send";
@@ -159,6 +163,7 @@ function seedThreeExchanges(): void {
     ],
     undefined,
     { provider: "anthropic", id: "claude-haiku-5-5" },
+    true,
   );
 }
 
@@ -201,6 +206,112 @@ async function runCompact(): Promise<void> {
     fireEvent.click(document.querySelector(".rd-slash-row")!);
     await new Promise((resolve) => setTimeout(resolve, 0));
   });
+}
+
+function seedTokensChat(
+  tokens: number,
+  model: ModelRef = { provider: "anthropic", id: "claude-haiku-5-5" },
+): void {
+  const userTokens = Math.floor(tokens / 2);
+  const assistantTokens = tokens - userTokens;
+  const userLabel = "Question 1 ";
+  const assistantLabel = "Reply 1 ";
+  const userText = `${userLabel}${"u".repeat(userTokens * 4 - userLabel.length)}`;
+  const assistantText = `${assistantLabel}${"a".repeat(assistantTokens * 4 - assistantLabel.length)}`;
+  const messages = [
+    { id: "m-1", parentId: null, role: "user" as const, text: userText, createdAt: NOW },
+    {
+      id: "m-2",
+      parentId: "m-1",
+      role: "assistant" as const,
+      text: assistantText,
+      createdAt: NOW,
+      receiptId: "r-1",
+    },
+    { id: "m-3", parentId: "m-2", role: "user" as const, text: "Question 2", createdAt: NOW },
+    {
+      id: "m-4",
+      parentId: "m-3",
+      role: "assistant" as const,
+      text: "Reply 2",
+      createdAt: NOW,
+      receiptId: "r-2",
+    },
+    { id: "m-5", parentId: "m-4", role: "user" as const, text: "Question 3", createdAt: NOW },
+    {
+      id: "m-6",
+      parentId: "m-5",
+      role: "assistant" as const,
+      text: "Reply 3",
+      createdAt: NOW,
+      receiptId: "r-3",
+    },
+  ];
+  const receipts = Object.fromEntries(
+    [1, 2, 3].map((index) => [
+      `r-${index}`,
+      {
+        id: `r-${index}`,
+        provider: model.provider,
+        model: model.id,
+        startedAt: NOW,
+        finishedAt: NOW,
+        request: { url: "", headers: {}, body: "{}" },
+        response: { status: 200, stopReason: "end_turn" },
+        usage: { inputTokens: 100, outputTokens: 20 },
+        cost: { actualCents: 0.5, priceFileDate: "2026-11-03" },
+      },
+    ]),
+  );
+  const chat: ChatFile = {
+    grapple: 2,
+    id: "chat-Test",
+    title: "Test",
+    createdAt: NOW,
+    updatedAt: NOW,
+    threads: [
+      {
+        id: "main",
+        name: "main",
+        head: "m-6",
+        forkedFrom: null,
+        model,
+        createdAt: NOW,
+        updatedAt: NOW,
+      },
+    ],
+    messages,
+    receipts,
+  };
+  const text = serializeChat(chat);
+  if (!text.ok) throw new Error(text.error.message);
+  mem.seedFile(CHAT_PATH, text.text);
+}
+
+function summaryTextForAfterTokens(afterTokens: number): string {
+  return "S".repeat(afterTokens * 4 - 62);
+}
+
+function openRouterSse(text: string): string {
+  return [
+    `data: ${JSON.stringify({
+      id: "gen-1",
+      model: "acme/small",
+      choices: [{ index: 0, delta: { content: text }, finish_reason: null }],
+    })}\n\n`,
+    `data: ${JSON.stringify({
+      id: "gen-1",
+      model: "acme/small",
+      choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+    })}\n\n`,
+    `data: ${JSON.stringify({
+      id: "gen-1",
+      model: "acme/small",
+      choices: [],
+      usage: { prompt_tokens: 100, completion_tokens: 20, cost: 0.00001 },
+    })}\n\n`,
+    "data: [DONE]\n\n",
+  ].join("");
 }
 
 beforeEach(() => {
@@ -253,6 +364,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  rememberOpenRouterModels(null);
   resetPrefsForTests();
   vi.clearAllMocks();
 });
@@ -392,5 +504,174 @@ describe("stage 90: summarizing from the chat", () => {
     expect(document.querySelector(".rd-fold-line")).toBeNull();
     expect(screen.getAllByTestId("assistant-message")).toHaveLength(3);
     gate.release?.();
+  });
+
+  it("makes no summary call just under 1,000 tokens", async () => {
+    seedTokensChat(999);
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider deps={makeDeps(successSend(requests))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await runCompact();
+    await waitFor(() =>
+      expect(screen.getByRole("alert").textContent).toBe(
+        "The earlier messages are too short to summarize.",
+      ),
+    );
+    expect(requests).toHaveLength(0);
+    expect(document.querySelector('[data-testid="summary-failure"]')).toBeNull();
+    expect(savedChat().summaries ?? []).toHaveLength(0);
+  });
+
+  it("calls the model at 1,000 tokens", async () => {
+    seedTokensChat(1000);
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider deps={makeDeps(successSend(requests))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await runCompact();
+    await waitFor(() => expect(requests).toHaveLength(1));
+    await waitFor(() => expect(savedChat().summaries).toHaveLength(1));
+    expect(savedChat().summaries?.[0]?.beforeTokens).toBe(1000);
+  });
+
+  it.each([
+    [1000, "350"],
+    [10000, "3,000"],
+  ])("tells the model the word limit for %i tokens", async (tokens, words) => {
+    seedTokensChat(tokens);
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider deps={makeDeps(successSend(requests))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await runCompact();
+    await waitFor(() => expect(requests).toHaveLength(1));
+    const body = JSON.parse(requests[0]!.body) as { system: string };
+    expect(body.system.endsWith(`Use at most ${words} words.`)).toBe(true);
+  });
+
+  it("puts the word limit at the end of the system text in each part's call", async () => {
+    vi.mocked(openRouterModels).mockResolvedValue(
+      JSON.stringify({
+        data: [
+          {
+            id: "acme/small",
+            name: "Small",
+            pricing: { prompt: "0.000001", completion: "0.000002" },
+            context_length: 2_000,
+          },
+        ],
+      }),
+    );
+    vi.mocked(keyStatus).mockResolvedValue(true);
+    clearModelCache();
+    rememberOpenRouterModels([
+      {
+        id: "acme/small",
+        name: "Small",
+        inUsdPerM: 1,
+        outUsdPerM: 2,
+        contextLength: 2_000,
+      },
+    ]);
+    seedTokensChat(2000, { provider: "openrouter", id: "acme/small" });
+    const requests: SendRequest[] = [];
+    const send: ReplyDeps["send"] = async (request, onEvent) => {
+      requests.push(request);
+      onEvent({
+        type: "request",
+        url: request.url,
+        headers: request.headers,
+        body: request.body,
+      });
+      onEvent({ type: "head", status: 200, requestId: "req_1" });
+      onEvent({ type: "chunk", bytes: encoder.encode(openRouterSse(SUMMARY_TEXT)) });
+      onEvent({ type: "end" });
+    };
+    render(
+      <ReplyDepsProvider deps={makeDeps(send)}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await waitFor(() =>
+      expect(document.querySelector(".t-model-name")?.textContent).toContain("Small"),
+    );
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+    await runCompact();
+    await waitFor(() => expect(requests.length).toBeGreaterThan(1));
+    for (const request of requests) {
+      const body = JSON.parse(request.body) as {
+        system?: string;
+        messages: Array<{ role: string; content: unknown }>;
+      };
+      const system =
+        body.system ??
+        String(body.messages.find((message) => message.role === "system")?.content ?? "");
+      expect(system.endsWith("Use at most 750 words.")).toBe(true);
+    }
+  });
+
+  it.each([
+    ["one token shorter", 999, true],
+    ["the same size", 1000, false],
+    ["longer", 1001, false],
+  ])("/compact refuses a summary %s", async (_name, afterTokens, used) => {
+    seedTokensChat(1000);
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider deps={makeDeps(successSend(requests, summaryTextForAfterTokens(afterTokens)))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await runCompact();
+    await waitFor(() => expect(requests).toHaveLength(1));
+    if (used) {
+      await waitFor(() => expect(savedChat().summaries).toHaveLength(1));
+      const saved = savedChat();
+      expect(saved.summaries?.[0]?.beforeTokens).toBe(1000);
+      expect(saved.summaries?.[0]?.afterTokens).toBe(afterTokens);
+      expect(document.querySelector(".rd-fold-line")?.textContent).toBe(
+        "Earlier messages summarized",
+      );
+    } else {
+      await waitFor(() =>
+        expect(screen.getByRole("alert").textContent).toBe(
+          "The summary came out longer than the messages, so Grapple didn't use it.",
+        ),
+      );
+      expect(document.querySelector('[data-testid="summary-failure"]')).toBeNull();
+      expect(document.querySelector(".rd-fold-line")).toBeNull();
+      await waitFor(() =>
+        expect(
+          Object.values(savedChat().receipts).some((receipt) => receipt.summary === true),
+        ).toBe(true),
+      );
+      const saved = savedChat();
+      expect(saved.summaries ?? []).toHaveLength(0);
+      const summaryReceipt = Object.values(saved.receipts).find(
+        (receipt) => receipt.summary === true,
+      )!;
+      const total = costTotals(saved.messages, saved.receipts);
+      const without = costTotals(
+        saved.messages,
+        Object.fromEntries(
+          Object.entries(saved.receipts).filter(([id]) => id !== summaryReceipt.id),
+        ),
+      );
+      expect(total.knownCents).toBeGreaterThan(without.knownCents);
+    }
   });
 });

@@ -6,7 +6,8 @@ import { ReplyDepsProvider } from "./reply-deps";
 import type { ReplyDeps } from "../core/run-reply";
 import type { SendRequest } from "../core/providers/send-events";
 import { parseChat, serializeChat } from "../core/chat-file";
-import type { ChatFile, ChatMessage } from "../core/chat-file";
+import type { ChatFile, ChatMessage, ChatSummary } from "../core/chat-file";
+import { costTotals } from "../core/library-view";
 import type { Message, Receipt, ToolCallView, ToolRoundView } from "../core/types";
 import { AssistantMessage } from "./workspace/ChatPanel";
 import { getAppInfo } from "../ipc/app";
@@ -186,10 +187,21 @@ function receipt(id: string, inputTokens: number, outputTokens: number): Receipt
   };
 }
 
-function longChat(withSideThread = false): ChatFile {
+function tokensText(label: string, tokens: number): string {
+  const prefix = `${label} `;
+  return `${prefix}${"x".repeat(tokens * 4 - prefix.length)}`;
+}
+
+function chatWithTokens(
+  tokens: number,
+  autoTrigger = false,
+  withSideThread = false,
+): ChatFile {
+  const userTokens = Math.floor(tokens / 2);
+  const assistantTokens = tokens - userTokens;
   const messages: ChatMessage[] = [
-    chatMessage("m-1", null, "user", "Question 1"),
-    chatMessage("m-2", "m-1", "assistant", "Reply 1", "r-1"),
+    chatMessage("m-1", null, "user", tokensText("Question 1", userTokens)),
+    chatMessage("m-2", "m-1", "assistant", tokensText("Reply 1", assistantTokens), "r-1"),
     chatMessage("m-3", "m-2", "user", "Question 2"),
     chatMessage("m-4", "m-3", "assistant", "Reply 2", "r-2"),
     chatMessage("m-5", "m-4", "user", "Question 3"),
@@ -209,7 +221,7 @@ function longChat(withSideThread = false): ChatFile {
   const receipts: Record<string, Receipt> = {
     "r-1": receipt("r-1", 100, 20),
     "r-2": receipt("r-2", 120, 20),
-    "r-3": receipt("r-3", 850_000, 50),
+    "r-3": receipt("r-3", autoTrigger ? 850_000 : 150, 50),
   };
   if (withSideThread) {
     messages.push(
@@ -236,6 +248,55 @@ function longChat(withSideThread = false): ChatFile {
     threads,
     messages,
     receipts,
+  };
+}
+
+function longChat(withSideThread = false): ChatFile {
+  return chatWithTokens(2_000, true, withSideThread);
+}
+
+function summaryTextForAfterTokens(afterTokens: number): string {
+  const emptyBlock = "<summary_of_earlier_messages>\n\n</summary_of_earlier_messages>";
+  return "S".repeat(afterTokens * 4 - 1 - emptyBlock.length);
+}
+
+function withSummary(
+  chat: ChatFile,
+  id: string,
+  upTo: string,
+  beforeTokens: number,
+  afterTokens: number,
+  text: string,
+  createdAt = NOW,
+): ChatFile {
+  const entry: ChatSummary = {
+    id,
+    upTo,
+    text,
+    model: { provider: "anthropic", id: "claude-haiku-5-5" },
+    receiptIds: [`rs-${id}`],
+    beforeTokens,
+    afterTokens,
+    createdAt,
+  };
+  return {
+    ...chat,
+    summaries: [...(chat.summaries ?? []), entry],
+    receipts: {
+      ...chat.receipts,
+      [`rs-${id}`]: {
+        id: `rs-${id}`,
+        provider: "anthropic",
+        model: "claude-haiku-5-5",
+        startedAt: NOW,
+        finishedAt: NOW,
+        request: { url: "", headers: {}, body: "{}" },
+        response: { status: 200 },
+        summary: true,
+        usage: { inputTokens: 100, outputTokens: 20 },
+        cost: { actualCents: 1, priceFileDate: "2026-12-23" },
+      },
+    },
   };
 }
 
@@ -501,6 +562,149 @@ describe("stage 91: automatic summary in the app", () => {
     await waitFor(() =>
       expect(document.querySelector('[data-testid="summary-failure"]')).toBeNull(),
     );
+  });
+
+  it.each([
+    ["one token shorter", 999, true],
+    ["the same size", 1000, false],
+    ["longer", 1001, false],
+  ])("before a reply refuses a summary %s", async (_name, afterTokens, used) => {
+    seedChat(chatWithTokens(1000, true));
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider
+        deps={makeDeps(
+          okSend(requests, [summaryTextForAfterTokens(afterTokens), "Reply after summary."]),
+        )}
+      >
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await sendTextInComposer("One more");
+    await waitFor(() => expect(requests).toHaveLength(2));
+    const summaryBody = JSON.parse(requests[0]!.body) as { system: string };
+    expect(summaryBody.system.endsWith("Use at most 350 words.")).toBe(true);
+    const mainBody = requests[1]!.body;
+    if (used) {
+      await waitFor(() => expect(savedChat().summaries).toHaveLength(1));
+      expect(savedChat().summaries?.[0]?.beforeTokens).toBe(1000);
+      expect(savedChat().summaries?.[0]?.afterTokens).toBe(afterTokens);
+      expect(mainBody).toContain("summary_of_earlier_messages");
+    } else {
+      await waitFor(() =>
+        expect(savedChat().messages.some((item) => item.text === "Reply after summary.")).toBe(
+          true,
+        ),
+      );
+      const saved = savedChat();
+      expect(document.querySelector('[data-testid="summary-failure"]')).toBeNull();
+      expect(saved.summaries ?? []).toHaveLength(0);
+      expect(mainBody).not.toContain("summary_of_earlier_messages");
+      const summaryReceipt = Object.values(saved.receipts).find(
+        (receipt) => receipt.summary === true,
+      );
+      expect(summaryReceipt).toBeDefined();
+      const total = costTotals(saved.messages, saved.receipts);
+      const without = costTotals(
+        saved.messages,
+        Object.fromEntries(
+          Object.entries(saved.receipts).filter(([id]) => id !== summaryReceipt?.id),
+        ),
+      );
+      expect(total.knownCents).toBeGreaterThan(without.knownCents);
+    }
+  });
+
+  it("sends the same bytes as a send with no summary after a refused summary", async () => {
+    seedChat(chatWithTokens(1000, true));
+    const requests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider
+        deps={makeDeps(
+          okSend(requests, [summaryTextForAfterTokens(1001), "Reply after summary."]),
+        )}
+      >
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await sendTextInComposer("One more");
+    await waitFor(() => expect(requests).toHaveLength(2));
+    await waitFor(() =>
+      expect(savedChat().messages.some((item) => item.text === "Reply after summary.")).toBe(
+        true,
+      ),
+    );
+    const refusedBody = requests[1]!.body;
+
+    cleanup();
+    resetChatStore();
+    resetPrefsForTests();
+    resetDraftsForTests();
+    hydratePrefs({});
+    clearChatFactsCache();
+    clearThreadSummaryCache();
+    mem = new MemoryLibrary();
+    mem.desktopText = JSON.stringify({ version: 1, pins: [], boxes: [] });
+    seedChat(chatWithTokens(1000, false));
+    const plainRequests: SendRequest[] = [];
+    render(
+      <ReplyDepsProvider
+        deps={makeDeps(okSend(plainRequests, ["Reply after summary."]))}
+      >
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    await sendTextInComposer("One more");
+    await waitFor(() => expect(plainRequests).toHaveLength(1));
+    expect(refusedBody).toBe(plainRequests[0]!.body);
+  });
+
+  it("does not show a too-long saved summary, and falls back to an older good one", async () => {
+    seedChat(
+      withSummary(chatWithTokens(1000, false), "bad", "m-4", 1000, 1000, "BAD SUMMARY"),
+    );
+    render(
+      <ReplyDepsProvider deps={makeDeps(okSend([], ["Reply."]))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    expect(document.querySelector(".rd-fold-line")).toBeNull();
+    expect(document.body.textContent).not.toContain("BAD SUMMARY");
+
+    cleanup();
+    resetChatStore();
+    resetPrefsForTests();
+    resetDraftsForTests();
+    hydratePrefs({});
+    clearChatFactsCache();
+    clearThreadSummaryCache();
+    mem = new MemoryLibrary();
+    mem.desktopText = JSON.stringify({ version: 1, pins: [], boxes: [] });
+    const older = withSummary(
+      chatWithTokens(1000, false),
+      "good",
+      "m-2",
+      1000,
+      100,
+      "GOOD SUMMARY",
+      "2026-12-22T10:00:00.000Z",
+    );
+    seedChat(withSummary(older, "bad", "m-4", 1000, 1200, "BAD SUMMARY", NOW));
+    render(
+      <ReplyDepsProvider deps={makeDeps(okSend([], ["Reply."]))}>
+        <App />
+      </ReplyDepsProvider>,
+    );
+    await openChat();
+    const fold = document.querySelector<HTMLElement>(".rd-fold-line");
+    expect(fold?.textContent).toBe("Earlier messages summarized");
+    fireEvent.click(fold!);
+    expect(document.querySelector(".rd-fold-card")?.textContent).toContain("GOOD SUMMARY");
+    expect(document.querySelector(".rd-fold-card")?.textContent).not.toContain("BAD SUMMARY");
   });
 });
 

@@ -125,7 +125,7 @@ describe("the startup overlay", () => {
     expect(cells).toHaveLength(20);
     expect([...cells].every((cell) => cell.getAttribute("data-on") === "true")).toBe(true);
     expect(document.querySelector(".rd-splash-line")?.textContent).toBe("Ready to throw");
-    expect(document.querySelector(".rd-splash-ver")?.textContent).toBe("Grapple 0.1.0");
+    expect(document.querySelector(".rd-splash-ver")?.textContent).toBe("Grapple 0.1.1");
 
     act(() => vi.advanceTimersByTime(STARTUP_STILL_MS));
     expect(screen.queryByTestId("startup-overlay")).toBeNull();
@@ -159,7 +159,7 @@ describe("the startup overlay", () => {
     expect(document.querySelectorAll(".rd-splash-cell")).toHaveLength(20);
     expect(onCount()).toBe(0);
     expect(document.querySelector(".rd-splash-line")?.textContent).toBe("Coiling rope…");
-    expect(document.querySelector(".rd-splash-ver")?.textContent).toBe("Grapple 0.1.0");
+    expect(document.querySelector(".rd-splash-ver")?.textContent).toBe("Grapple 0.1.1");
 
     act(() => fake.advance(1000));
     expect(onCount()).toBe(10);

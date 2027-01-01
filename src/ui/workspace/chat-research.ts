@@ -146,7 +146,11 @@ interface ResearchActionsContext
     | { kind: "ok"; chat: ChatFile; summary: ChatSummary }
     | { kind: "failed" }
     | { kind: "stopped" }
-    | { kind: "skipped" }
+    | {
+        kind: "skipped";
+        reason: "nothing" | "too-short" | "longer";
+        chat?: ChatFile;
+      }
   >;
   loadMessagesForSend: (messages: Message[]) => Promise<Message[]>;
   moveChatIntoFolder: (plan: ChatMovePlan, ops: LibraryOpsContext) => Promise<string | null>;
@@ -591,6 +595,8 @@ async function startResearch(
       if (outcome.kind === "ok") {
         planBaseChat = outcome.chat;
         chosenSummary = outcome.summary;
+      } else if (outcome.kind === "skipped" && outcome.chat !== undefined) {
+        planBaseChat = outcome.chat;
       }
     }
   }

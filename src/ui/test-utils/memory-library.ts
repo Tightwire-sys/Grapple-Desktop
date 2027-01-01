@@ -19,9 +19,11 @@ export function makeChatText(
   title: string,
   replies: MemoryReply[] = [{ cents: 0, input: 8, output: 45, provider: "demo" }],
   model: { provider: string; id: string } = { provider: "demo", id: "grapple-demo" },
+  longText = false,
 ): string {
   const messages: Array<Record<string, unknown>> = [];
   const receipts: Record<string, unknown> = {};
+  const filler = longText ? `\n${"Detail ".repeat(800)}` : "";
   replies.forEach((reply, index) => {
     const user = `m-${index * 2 + 1}`;
     const assistant = `m-${index * 2 + 2}`;
@@ -29,14 +31,14 @@ export function makeChatText(
       id: user,
       parentId: index === 0 ? null : `m-${index * 2}`,
       role: "user",
-      text: `Question ${index + 1}`,
+      text: `Question ${index + 1}${filler}`,
       createdAt: "2026-12-01T10:00:00.000Z",
     });
     messages.push({
       id: assistant,
       parentId: user,
       role: "assistant",
-      text: `Reply ${index + 1}`,
+      text: `Reply ${index + 1}${filler}`,
       createdAt: "2026-12-01T10:00:01.000Z",
       receiptId: `r-${index + 1}`,
     });
@@ -101,8 +103,9 @@ export class MemoryLibrary {
     replies?: MemoryReply[],
     modified?: number,
     model?: { provider: string; id: string },
+    longText = false,
   ): void {
-    this.seedFile(path, makeChatText(title, replies, model), modified);
+    this.seedFile(path, makeChatText(title, replies, model, longText), modified);
   }
 
   has(path: string): boolean {

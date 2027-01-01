@@ -132,6 +132,7 @@ function seedThreeExchanges(): void {
     ],
     undefined,
     { provider: "anthropic", id: "claude-haiku-5-5" },
+    true,
   );
 }
 

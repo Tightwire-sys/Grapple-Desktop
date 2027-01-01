@@ -62,7 +62,8 @@ import { clearChatFactsCache } from "./files/chat-facts";
 import { clearThreadSummaryCache } from "./files/thread-summary";
 import { clearModelCache } from "./model-picker/ModelPicker";
 import { MemoryLibrary } from "./test-utils/memory-library";
-import { resetPrefsForTests } from "./prefs";
+import { resetChatStore } from "./files/chat-store";
+import { hydratePrefs, resetPrefsForTests } from "./prefs";
 import { pressInComposer, typeInComposer } from "./test-utils/composer";
 
 vi.mock("../ipc/app", () => ({ getAppInfo: vi.fn() }));
@@ -226,6 +227,7 @@ function researchSend(options: {
   failHelper?: boolean;
   failReport?: boolean;
   helperUsage?: { input: number; output: number };
+  summaryText?: string;
   helperGate?: () => Promise<void>;
   helperSecondGate?: () => Promise<void>;
   reportGate?: () => Promise<void>;
@@ -237,6 +239,16 @@ function researchSend(options: {
     const body = JSON.parse(request.body) as { system?: string; messages?: unknown[] };
     const system = body.system ?? "";
     let helperCount = 0;
+    if (system.startsWith("You summarize earlier messages in a chat")) {
+      onEvent({ type: "request", url: request.url, headers: request.headers, body: request.body });
+      onEvent({ type: "head", status: 200, requestId: "req_summary" });
+      onEvent({
+        type: "chunk",
+        bytes: encoder.encode(textStream(options.summaryText ?? "Summary.", 100, 20)),
+      });
+      onEvent({ type: "end" });
+      return;
+    }
     if (system === RESEARCH_HELPER_SYSTEM_TEXT) {
       const key = JSON.stringify(body.messages?.[0]);
       helperCount = helperCalls.get(key) ?? 0;
@@ -1563,6 +1575,169 @@ describe("stage 92 fixes: saved effort waits for the model list", () => {
     };
     expect(body.reasoning).toEqual({ effort: "low" });
     expect(Array.isArray(body.tools)).toBe(true);
+  });
+});
+
+describe("stage 98 fixes: summary before deep research", () => {
+  function summaryTextForAfterTokens(afterTokens: number): string {
+    const emptyBlock = "<summary_of_earlier_messages>\n\n</summary_of_earlier_messages>";
+    return "S".repeat(afterTokens * 4 - 1 - emptyBlock.length);
+  }
+
+  function chatForResearchSummary(tokens: number, autoTrigger: boolean): ChatFile {
+    const userTokens = Math.floor(tokens / 2);
+    const assistantTokens = tokens - userTokens;
+    const text = (label: string, count: number) => {
+      const prefix = `${label} `;
+      return `${prefix}${"x".repeat(count * 4 - prefix.length)}`;
+    };
+    const receipt = (id: string, inputTokens: number): Receipt => ({
+      id,
+      provider: "anthropic",
+      model: "claude-sonnet-5-5",
+      startedAt: NOW,
+      finishedAt: NOW,
+      request: { url: "https://api.anthropic.com/v1/messages", headers: {}, body: "{}" },
+      response: { status: 200, stopReason: "end_turn" },
+      usage: { inputTokens, outputTokens: 20 },
+    });
+    return {
+      ...emptyChat(),
+      id: "chat-research-summary",
+      title: "SummaryResearch",
+      threads: [{ ...emptyChat().threads[0]!, head: "m-6", model: SONNET }],
+      messages: [
+        { id: "m-1", parentId: null, role: "user", text: text("Question 1", userTokens), createdAt: NOW },
+        {
+          id: "m-2",
+          parentId: "m-1",
+          role: "assistant",
+          text: text("Reply 1", assistantTokens),
+          createdAt: NOW,
+          receiptId: "r-1",
+        },
+        { id: "m-3", parentId: "m-2", role: "user", text: "Question 2", createdAt: NOW },
+        {
+          id: "m-4",
+          parentId: "m-3",
+          role: "assistant",
+          text: "Reply 2",
+          createdAt: NOW,
+          receiptId: "r-2",
+        },
+        { id: "m-5", parentId: "m-4", role: "user", text: "Question 3", createdAt: NOW },
+        {
+          id: "m-6",
+          parentId: "m-5",
+          role: "assistant",
+          text: "Reply 3",
+          createdAt: NOW,
+          receiptId: "r-3",
+        },
+      ],
+      receipts: {
+        "r-1": receipt("r-1", 100),
+        "r-2": receipt("r-2", 120),
+        "r-3": receipt("r-3", autoTrigger ? 850_000 : 150),
+      },
+    };
+  }
+
+  it.each([
+    ["one token shorter", 999, true],
+    ["the same size", 1000, false],
+    ["longer", 1001, false],
+  ])("before deep research handles a summary %s", async (_name, afterTokens, used) => {
+    mem.seedFile(
+      "Chats/SummaryResearch.grapple.json",
+      JSON.stringify(chatForResearchSummary(1000, true)),
+    );
+    const requests: SendRequest[] = [];
+    const send = researchSend({
+      requests,
+      summaryText: summaryTextForAfterTokens(afterTokens),
+    });
+    renderApp(makeDeps({ send }));
+    await openChatFromHome("Chats", "SummaryResearch");
+    await waitFor(() => expect(document.querySelector("button.rd-research-toggle")).toBeTruthy());
+    fireEvent.click(document.querySelector("button.rd-research-toggle") as HTMLButtonElement);
+    await sendFromComposer("Should we research?");
+    await screen.findByTestId("research-plan");
+    expect(requests.length).toBeGreaterThanOrEqual(2);
+    const summaryBody = JSON.parse(requests[0]!.body) as { system: string };
+    expect(summaryBody.system.endsWith("Use at most 350 words.")).toBe(true);
+    const planRequest = requests
+      .map((request) => ({ request, body: JSON.parse(request.body) as { system?: string; messages: unknown } }))
+      .find((item) => item.body.system === RESEARCH_PLAN_SYSTEM_TEXT);
+    expect(planRequest).toBeDefined();
+    const planMessages = JSON.stringify(planRequest?.body.messages);
+    expect(planMessages).toContain("Should we research?");
+    if (used) {
+      expect(planMessages).toContain("summary_of_earlier_messages");
+      expect(planMessages).not.toContain("Question 1");
+    } else {
+      expect(planMessages).not.toContain("summary_of_earlier_messages");
+      expect(planMessages).toContain("Question 1");
+    }
+    await waitFor(() => {
+      const saved = savedChat();
+      if (used) {
+        expect(saved.summaries).toHaveLength(1);
+        expect(saved.summaries?.[0]?.beforeTokens).toBe(1000);
+        expect(saved.summaries?.[0]?.afterTokens).toBe(afterTokens);
+      } else {
+        expect(saved.summaries ?? []).toHaveLength(0);
+        expect(Object.values(saved.receipts).some((receipt) => receipt.summary === true)).toBe(
+          true,
+        );
+      }
+    });
+  });
+
+  it("sends the same plan bytes as research with no summary after a refused summary", async () => {
+    mem.seedFile(
+      "Chats/SummaryResearch.grapple.json",
+      JSON.stringify(chatForResearchSummary(1000, true)),
+    );
+    const requests: SendRequest[] = [];
+    renderApp(
+      makeDeps({
+        send: researchSend({ requests, summaryText: summaryTextForAfterTokens(1001) }),
+      }),
+    );
+    await openChatFromHome("Chats", "SummaryResearch");
+    await waitFor(() => expect(document.querySelector("button.rd-research-toggle")).toBeTruthy());
+    fireEvent.click(document.querySelector("button.rd-research-toggle") as HTMLButtonElement);
+    await sendFromComposer("Should we research?");
+    await screen.findByTestId("research-plan");
+    const planRequest = requests.find((request) => {
+      const body = JSON.parse(request.body) as { system?: string };
+      return body.system === RESEARCH_PLAN_SYSTEM_TEXT;
+    });
+    expect(planRequest).toBeDefined();
+    const refusedPlanBody = planRequest!.body;
+
+    cleanup();
+    resetChatStore();
+    resetPrefsForTests();
+    hydratePrefs({});
+    clearChatFactsCache();
+    clearThreadSummaryCache();
+    mem = new MemoryLibrary();
+    mem.seedFolder("Chats");
+    mem.desktopText = JSON.stringify({ version: 1, pins: [], boxes: [] });
+    mem.seedFile(
+      "Chats/SummaryResearch.grapple.json",
+      JSON.stringify(chatForResearchSummary(1000, false)),
+    );
+    const plainRequests: SendRequest[] = [];
+    renderApp(makeDeps({ send: researchSend({ requests: plainRequests }) }));
+    await openChatFromHome("Chats", "SummaryResearch");
+    await waitFor(() => expect(document.querySelector("button.rd-research-toggle")).toBeTruthy());
+    fireEvent.click(document.querySelector("button.rd-research-toggle") as HTMLButtonElement);
+    await sendFromComposer("Should we research?");
+    await screen.findByTestId("research-plan");
+    expect(plainRequests[0]?.body).toBe(refusedPlanBody);
   });
 });
 

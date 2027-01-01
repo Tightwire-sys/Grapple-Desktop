@@ -1,6 +1,6 @@
 [package]
 name = "grapple"
-version = "0.1.0"
+version = "0.1.1"
 description = "Grapple, a desktop app for working with LLMs"
 authors = ["Joonho A. Rider-Lee"]
 edition = "2024"

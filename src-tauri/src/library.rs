@@ -1061,6 +1061,23 @@ pub fn write_file_checked(
     write_with_fingerprint(target, contents.as_bytes(), fingerprint, true)
 }
 
+/// Saves one library file for Grapple's own screens. Chats and about files have their own
+/// check; any other name is a text file the person edited in the file pane.
+pub fn library_write_checked(
+    target: &Path,
+    contents: &str,
+    fingerprint: Option<&FileFingerprint>,
+) -> Result<SyncWrite, AppError> {
+    let name = target
+        .file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .ok_or(AppError::BadPath)?;
+    if name == ABOUT_FILE || name.to_ascii_lowercase().ends_with(CHAT_SUFFIX) {
+        return write_file_checked(target, contents, fingerprint);
+    }
+    write_with_fingerprint(target, contents.as_bytes(), fingerprint, true)
+}
+
 pub fn tool_write_file_checked(
     target: &Path,
     contents: &str,
@@ -4161,7 +4178,7 @@ pub async fn library_write(
         let root = resolve_root(&app)?;
         require_item(&path)?;
         let target = safe_path(&root, &path, true)?;
-        write_file_checked(&target, &contents, fingerprint.as_ref())
+        library_write_checked(&target, &contents, fingerprint.as_ref())
     })
     .await
 }
@@ -6666,6 +6683,43 @@ mod tests {
         assert_eq!(
             read_file(&inside(&root, "chat.grapple.json", false)).expect("read"),
             "{\"grapple\":1}\n"
+        );
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_file_edited_in_the_file_pane_is_saved() {
+        let root = temp_root("pane-save");
+        for name in [
+            "app.js",
+            "notes.md",
+            "page.html",
+            "data.json",
+            "Makefile.txt",
+        ] {
+            let target = root.join(name);
+            std::fs::write(&target, "before").expect("seed");
+            let read = fingerprint_of(&target).expect("fingerprint");
+            let saved = library_write_checked(&target, "after", Some(&read)).expect("save");
+            assert!(saved.conflict.is_none());
+            assert_eq!(std::fs::read_to_string(&target).expect("read"), "after");
+
+            std::fs::write(&target, "someone else's version").expect("outside edit");
+            let clash =
+                library_write_checked(&target, "mine", saved.fingerprint.as_ref()).expect("save");
+            let copy = root.join(clash.conflict.expect("a copy"));
+            assert_eq!(std::fs::read_to_string(&copy).expect("copy"), "mine");
+            assert_eq!(
+                std::fs::read_to_string(&target).expect("read"),
+                "someone else's version"
+            );
+        }
+        let chat = root.join("Odd.GRAPPLE.JSON");
+        assert_eq!(
+            library_write_checked(&chat, "{}", None)
+                .expect_err("a chat under another spelling")
+                .kind(),
+            "bad_path"
         );
         let _ = std::fs::remove_dir_all(&root);
     }

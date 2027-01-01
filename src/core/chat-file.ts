@@ -926,12 +926,21 @@ function validChat(
   }
 
   const keptSummaries = summaries?.filter((summary) => byId.has(summary.upTo));
+  const allSummaryReceipts = new Set(
+    (summaries ?? []).flatMap((summary) => summary.receiptIds),
+  );
   const keptSummaryReceipts = new Set(
     (keptSummaries ?? []).flatMap((summary) => summary.receiptIds),
   );
   const keptReceipts: Record<string, Receipt> = {};
   for (const [id, receipt] of Object.entries(receipts)) {
-    if (receipt.summary === true && !keptSummaryReceipts.has(id)) continue;
+    if (
+      receipt.summary === true &&
+      allSummaryReceipts.has(id) &&
+      !keptSummaryReceipts.has(id)
+    ) {
+      continue;
+    }
     keptReceipts[id] = receipt;
   }
   return {
@@ -1450,6 +1459,12 @@ export function removeThread(
     for (const receiptId of summary.receiptIds) {
       if (chat.receipts[receiptId] !== undefined) receiptIds.add(receiptId);
     }
+  }
+  const allSummaryReceiptIds = new Set(
+    (chat.summaries ?? []).flatMap((summary) => summary.receiptIds),
+  );
+  for (const [id, receipt] of Object.entries(chat.receipts)) {
+    if (receipt.summary === true && !allSummaryReceiptIds.has(id)) receiptIds.add(id);
   }
   const receipts: Record<string, Receipt> = {};
   const remainingMainId = remainingThreads[0]?.id ?? "main";

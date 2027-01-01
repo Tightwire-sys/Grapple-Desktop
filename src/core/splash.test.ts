@@ -28,6 +28,6 @@ describe("the splash's themed line (stage 33 B2)", () => {
     expect(APP_VERSION).toBe(pkg.version);
     expect(tauri.version).toBe(pkg.version);
     expect(cargoVersion).toBe(pkg.version);
-    expect(`Grapple ${APP_VERSION}`).toBe("Grapple 0.1.0");
+    expect(`Grapple ${APP_VERSION}`).toBe("Grapple 0.1.1");
   });
 });

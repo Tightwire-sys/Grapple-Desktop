@@ -42,6 +42,7 @@ import {
   ATTACH_FILE_MAX_BYTES,
   CHATS_FOLDER,
   FILE_DOC_MAX_BYTES,
+  SUMMARY_MIN_TOKENS,
   TOOL_DOWNLOAD_WAIT_MS,
   TOOLS_DEFAULT_ON,
   WEB_SEARCH_DEFAULT_ON,
@@ -84,12 +85,15 @@ import {
 import { storedNowLine } from "../../core/now";
 import { createReplySession } from "../../core/reply-session";
 import {
+  SUMMARY_LONGER_MESSAGE,
   SUMMARY_NOTHING_MESSAGE,
+  SUMMARY_TOO_SHORT_MESSAGE,
   checkSummaryAnswer,
   estimateNextPromptTokens,
   planSummary,
   planSummaryParts,
   shouldSummarize,
+  summaryAfterTokens,
   summaryConversation,
   summaryForMessages,
 } from "../../core/summary";
@@ -707,7 +711,11 @@ async function runSummary(options: {
   | { kind: "ok"; chat: ChatFile; summary: ChatSummary }
   | { kind: "failed" }
   | { kind: "stopped" }
-  | { kind: "skipped" }
+  | {
+      kind: "skipped";
+      reason: "nothing" | "too-short" | "longer";
+      chat?: ChatFile;
+    }
 > {
   const { baseChat, model, pathMessages, newMessageId, manual, retry } = options;
   const catalogModels = toolCatalog().openRouterModels;
@@ -718,7 +726,10 @@ async function runSummary(options: {
     newMessageId,
     limit,
   });
-  if (plan === null) return { kind: "skipped" };
+  if (plan === null) return { kind: "skipped", reason: "nothing" };
+  if (plan.beforeTokens < SUMMARY_MIN_TOKENS) {
+    return { kind: "skipped", reason: "too-short" };
+  }
   const partsPlan = planSummaryParts(plan.inputText, limit);
   if (!partsPlan.ok) {
     setSummaryUi({
@@ -805,6 +816,7 @@ async function runSummary(options: {
       messageId: deps.newId(),
       createdAt: deps.now(),
       text: partInput,
+      beforeTokens: plan.beforeTokens,
       catalog: effortCatalog(),
     });
     const trackedSend: ReplyDeps["send"] = (request, onEvent) => {
@@ -875,6 +887,21 @@ async function runSummary(options: {
     previous = partText.trim();
     finalText = previous;
   }
+  const afterTokens = summaryAfterTokens(finalText);
+  if (afterTokens >= plan.beforeTokens) {
+    const nextChat = saveReceipts(allReceipts);
+    summarySessionRef.current = null;
+    summaryRunningRef.current = false;
+    summaryCancelledRef.current = false;
+    setSummaryUi(null);
+    workspace.onBusy(false);
+    try {
+      await persist();
+    } catch {
+      // The reply's own save retries.
+    }
+    return { kind: "skipped", reason: "longer", chat: nextChat };
+  }
   const summary: ChatSummary = {
     id: deps.newId(),
     upTo: plan.upTo,
@@ -882,7 +909,7 @@ async function runSummary(options: {
     model: { provider: model.provider, id: model.id },
     receiptIds: allReceipts.map((item) => item.id),
     beforeTokens: plan.beforeTokens,
-    afterTokens: estimateTokens(finalText),
+    afterTokens,
     createdAt: deps.now(),
   };
   const nextChat = saveReceipts(allReceipts, summary);
@@ -938,7 +965,15 @@ async function compact(): Promise<void> {
       void compact();
     },
   });
-  if (outcome.kind === "skipped") setSendError(SUMMARY_NOTHING_MESSAGE);
+  if (outcome.kind === "skipped") {
+    setSendError(
+      outcome.reason === "too-short"
+        ? SUMMARY_TOO_SHORT_MESSAGE
+        : outcome.reason === "longer"
+          ? SUMMARY_LONGER_MESSAGE
+          : SUMMARY_NOTHING_MESSAGE,
+    );
+  }
 }
 
 async function loadMessagesForSend(messages: Message[]): Promise<Message[]> {
@@ -1162,6 +1197,8 @@ async function startReply(options: {
       if (outcome.kind === "ok") {
         baseChat = outcome.chat;
         chosenSummary = outcome.summary;
+      } else if (outcome.kind === "skipped" && outcome.chat !== undefined) {
+        baseChat = outcome.chat;
       }
     }
   }

@@ -3,9 +3,11 @@ export interface SummaryChoice {
   id: string;
   upTo: string;
   createdAt: string;
+  beforeTokens: number;
+  afterTokens: number;
 }
 
-/** The newest summary whose upTo message is on one path. */
+/** The newest usable summary whose upTo message is on one path. */
 export function newestSummaryOnPath<T extends SummaryChoice>(
   summaries: readonly T[] | undefined,
   path: ReadonlyArray<{ id: string }>,
@@ -16,6 +18,7 @@ export function newestSummaryOnPath<T extends SummaryChoice>(
   let bestAt = -Infinity;
   for (const [index, summary] of summaries.entries()) {
     if (!ids.has(summary.upTo)) continue;
+    if (summary.afterTokens >= summary.beforeTokens) continue;
     const parsed = Date.parse(summary.createdAt);
     const at = Number.isFinite(parsed) ? parsed : index;
     if (best === undefined || at >= bestAt) {

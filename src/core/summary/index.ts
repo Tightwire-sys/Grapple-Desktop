@@ -4,6 +4,8 @@ import {
   SUMMARY_MAX_OUTPUT_TOKENS,
   SUMMARY_MAX_PARTS,
   SUMMARY_PART_FRACTION,
+  SUMMARY_TARGET_FRACTION,
+  SUMMARY_TARGET_MAX_TOKENS,
   SUMMARY_TRIGGER_FRACTION,
 } from "../config";
 import type { ChatFile, ChatSummary } from "../chat-file";
@@ -14,10 +16,10 @@ import { reasoningMandatory } from "../effort";
 import type { EffortCatalog } from "../effort";
 import type { Conversation, Message, ModelRef, Receipt } from "../types";
 import { newestSummaryOnPath } from "./select";
-import { messagesForModel } from "./messages";
+import { messagesForModel, summaryBlock } from "./messages";
 
 export { newestSummaryOnPath } from "./select";
-export { messagesForModel, safeSummaryText } from "./messages";
+export { messagesForModel, safeSummaryText, summaryBlock } from "./messages";
 
 export const SUMMARY_SYSTEM_TEXT =
   "You summarize earlier messages in a chat so the conversation can continue. Write in the chat's language. Use these four headings, each with four hashes:\n" +
@@ -32,6 +34,27 @@ export const SUMMARY_TOO_LONG_MESSAGE =
 export const SUMMARY_EMPTY_MESSAGE = "The model returned an empty summary.";
 export const SUMMARY_CUT_MESSAGE = "The summary was cut off by the length limit.";
 export const SUMMARY_NOTHING_MESSAGE = "There's nothing to summarize yet.";
+export const SUMMARY_TOO_SHORT_MESSAGE = "The earlier messages are too short to summarize.";
+export const SUMMARY_LONGER_MESSAGE =
+  "The summary came out longer than the messages, so Grapple didn't use it.";
+
+export function summaryTargetTokens(beforeTokens: number): number {
+  return Math.min(beforeTokens * SUMMARY_TARGET_FRACTION, SUMMARY_TARGET_MAX_TOKENS);
+}
+
+/** "Use at most 1,500 words." at three words per four tokens, rounded down to 50. */
+export function summaryWordLimit(beforeTokens: number): number {
+  return Math.floor((summaryTargetTokens(beforeTokens) * 3) / 4 / 50) * 50;
+}
+
+export function summarySystemText(beforeTokens: number): string {
+  const words = new Intl.NumberFormat("en-US").format(summaryWordLimit(beforeTokens));
+  return `${SUMMARY_SYSTEM_TEXT}\nUse at most ${words} words.`;
+}
+
+export function summaryAfterTokens(text: string): number {
+  return estimateTokens(summaryBlock(text));
+}
 
 export function summaryConversation(input: {
   id: string;
@@ -40,6 +63,7 @@ export function summaryConversation(input: {
   messageId: string;
   createdAt: string;
   text: string;
+  beforeTokens?: number;
   catalog?: EffortCatalog;
 }): Conversation {
   const model: ModelRef = { provider: input.model.provider, id: input.model.id };
@@ -50,7 +74,10 @@ export function summaryConversation(input: {
     id: input.id,
     title: input.title,
     model,
-    system: SUMMARY_SYSTEM_TEXT,
+    system:
+      input.beforeTokens === undefined
+        ? SUMMARY_SYSTEM_TEXT
+        : summarySystemText(input.beforeTokens),
     ...(reasoningOff ? { thinkingOff: true } : {}),
     ...(model.provider === "openai" ? { effort: "low" as const } : {}),
     maxOutputTokens: SUMMARY_MAX_OUTPUT_TOKENS,
